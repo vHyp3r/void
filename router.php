@@ -78,6 +78,15 @@ if ($file !== false) {
     return false;
 }
 
+// Some older pages use /img assets without the /img prefix. Serve them from /img when present.
+if (strpos($path, '/img/') !== 0) {
+    $imgFile = voidRouterResolve($root, $root . '/img' . $path);
+    if ($imgFile !== false && !voidRouterIsPhpFile($imgFile)) {
+        voidRouterServeStatic($imgFile);
+        return;
+    }
+}
+
 // Profile routes such as /users/1/profile.
 if (preg_match('~^/users/([0-9]+)/(?:profile|favorites)/?$~i', $path, $matches)) {
     $_GET['id'] = (int)$matches[1];
@@ -114,11 +123,25 @@ $rewriteRules = [
     '~^/Game/players/.+$~i' => '/Game/chatdata.php',
     '~^/navigation/userdata$~i' => '/navigation/userData.php',
     '~^/friends(?:/list)?/?$~i' => '/friends/list.php',
+    '~^/info/?$~i' => '/Info/about-us.php',
+    '~^/info/([a-z0-9-]+)/?$~i' => '/Info/$1.php',
+    '~^/careers/?$~i' => '/Info/jobs.php',
+    '~^/parents/?$~i' => '/Info/parents.php',
+    '~^/help/?$~i' => '/Info/help.php',
+    '~^/game/help/?$~i' => '/Info/help.php',
+    '~^/hc/en-us/articles/204473560/?$~i' => '/Info/help.php',
+    '~^/my/money\.aspx$~i' => '/my/money.php',
+    '~^/my/character\.aspx$~i' => '/my/avatar.php',
+    '~^/search/?$~i' => '/search/users/index.php',
+    '~^/abusereport/asset/?$~i' => '/abusereport/asset.php',
 ];
 
 foreach ($rewriteRules as $pattern => $target) {
     if (preg_match($pattern, $path)) {
         $rewritten = preg_replace($pattern, $target, $path);
+        if (stripos($rewritten, '/Info/') === 0) {
+            $rewritten = '/Info/' . strtolower(substr($rewritten, 6));
+        }
         foreach ([$rewritten, rtrim($rewritten, '/') . '.php', rtrim($rewritten, '/') . '/index.php'] as $candidate) {
             $resolved = voidRouterResolve($root, $root . $candidate);
             if ($resolved !== false) {
