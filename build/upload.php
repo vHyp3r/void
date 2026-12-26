@@ -56,20 +56,20 @@ if($ExperimentalTheme == "Light"){
 }elseif($ExperimentalTheme == "2016E"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/2016e.css"/>
-<?
+<?php 
 }elseif($ExperimentalTheme == "AprilFools"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/aprilfools.css"/>
-<?
+<?php 
 }elseif($ExperimentalTheme == "newtheme"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/newtheme.css"/>
-<?
+<?php 
 }else{
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/main2.css"/>
 <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600" rel="stylesheet" type="text/css">
-<?
+<?php 
 }
 ?>
 <script>
@@ -676,7 +676,7 @@ if($assettype == 24){ ?>
 </div>
 </div>
 </form>
-<? }
+<?php  }
 if($assettype == 8){ ?>
 <form action="/build/doverifiedupload" enctype="multipart/form-data" id="upload-form" method="post">
 <input id="assetTypeId" name="assetTypeId" type="hidden" value="<?=$assettype;?>" />
@@ -1003,7 +1003,7 @@ if($assettype == 21){ ?>
 </div>
 </div>
 </form>
-<? } ?>
+<?php  } ?>
 <script>
 const btn = document.getElementById('upload-button');
 const form = document.getElementById('upload-form');

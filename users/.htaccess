@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule ^([0-9]+)/profile/?$ /users/profile/index.php?id=$1 [L,QSA]
+RewriteRule ^([0-9]+)/favorites/?$ /users/profile/index.php?id=$1&tab=favorites [L,QSA]
+RewriteRule ^profile/([0-9]+)/?$ /users/profile/index.php?id=$1 [L,QSA]

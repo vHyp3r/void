@@ -13,7 +13,7 @@ $discord->on('ready', function ($discord) {
 echo "Bot is ready.", PHP_EOL;
 // Listen for events here
 $discord->on('message', function ($message) {
-if(str_contains($message->content, '-l ')) {
+if(strpos($message->content, '-l ') !== false) {
 $code = urlencode(substr($message->content,3));
 $json = json_decode(file_get_contents("https://www.voidrev.us/apis/ServerExecution?apiKey=R)Z/:9KC3Sk((m]U%3E4jA=%27QQxP%27S2~%a-[T!&code=".$code.""),true);
 if($json['Success'] == true){

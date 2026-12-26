@@ -98,14 +98,14 @@ $sortToken = isset($_GET['sortToken']) ? $_GET['sortToken'] : 0;
 $sortPosition = isset($_GET['sortPosition']) ? $_GET['sortPosition'] : 0;
 $usr = getUserData($con);
 $uID = $usr['id'];
-if($_GET['keyword']){
-$keyword = filter_var($_GET['Keyword'], FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_FLAG_NO_ENCODE_QUOTES);
-$gamequery = $con->prepare("SELECT id,name,version,creatorid,icon,description FROM `games` WHERE `name` LIKE :keyword LIMIT :limit");
+if(!empty($_GET['keyword'])){
+$keyword = filter_var($_GET['keyword'] ?? '', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_FLAG_NO_ENCODE_QUOTES);
+$gamequery = $con->prepare("SELECT id,name,version,creatorid,icon,description,price,featured FROM `games` WHERE `name` LIKE :keyword LIMIT :limit");
 $gamequery->execute(['keyword' => '%'.$keyword.'%', ':limit' => $maxRows]);
 $games = $gamequery->fetchAll(PDO::FETCH_ASSOC);
 }else{
 if($sortToken == 0){
-$stmt = $con->prepare("SELECT g.id, g.name, g.version, g.creatorid, g.icon, g.description, COALESCE(SUM(j.playercount), 0) as total_players, g.visits
+$stmt = $con->prepare("SELECT g.id, g.name, g.version, g.creatorid, g.icon, g.description, g.price, g.featured, COALESCE(SUM(j.playercount), 0) as total_players, g.visits
 FROM games g
 LEFT JOIN jobs j ON g.id = j.placeId
 GROUP BY g.id
@@ -113,13 +113,14 @@ ORDER BY total_players DESC, g.visits DESC
 LIMIT :start,:limit");
 $stmt->bindParam(':start', $startRows, PDO::PARAM_INT);
 $stmt->bindParam(':limit', $maxRows, PDO::PARAM_INT);
+$stmt->execute();
 }elseif($sortToken == 999){
 $stmt = $con->prepare("SELECT * from `recentlyplayed` WHERE `playerid` = '$uID' ORDER BY id DESC LIMIT :start,:limit");
 $stmt->bindParam(':start', $startRows, PDO::PARAM_INT);
 $stmt->bindParam(':limit', $maxRows, PDO::PARAM_INT);
 $stmt->execute();
 }else{
-$stmt = $con->prepare("SELECT id,name,version,creatorid,icon,description FROM `games` ORDER BY visits LIMIT :start,:limit");
+$stmt = $con->prepare("SELECT id,name,version,creatorid,icon,description,price,featured FROM `games` ORDER BY visits LIMIT :start,:limit");
 $stmt->bindParam(':start', $startRows, PDO::PARAM_INT);
 $stmt->bindParam(':limit', $maxRows, PDO::PARAM_INT);
 $stmt->execute();
@@ -144,7 +145,7 @@ $response = [
 ];
 foreach ($games as $game) {
 if($sortToken == 999){
-$stmt = $con->prepare("SELECT id,name,version,creatorid,icon,description FROM `games` WHERE id = :id");
+$stmt = $con->prepare("SELECT id,name,version,creatorid,icon,description,price,featured FROM `games` WHERE id = :id");
 $stmt->bindParam(':id', $game['gameid'], PDO::PARAM_INT);
 $stmt->execute();
 $game = $stmt->fetch(PDO::FETCH_ASSOC);

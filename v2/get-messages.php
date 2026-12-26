@@ -7,12 +7,11 @@ echo json_encode(array('success' => false));
 die(http_response_code(403));
 }
 $userid = $usr['id'];
-$conversationId = (int)$_GET['conversationId'];
-$pageSize = (int)$_GET['pageSize'];
-$exclusiveStartMessageId = (int)$_GET['exclusiveStartMessageId'];
+$conversationId = (int)($_GET['conversationId'] ?? 0);
+$pageSize = max(1, (int)($_GET['pageSize'] ?? 20));
+$exclusiveStartMessageId = max(0, (int)($_GET['exclusiveStartMessageId'] ?? 0));
 $start = $exclusiveStartMessageId;
-$end = $exclusiveStartMessageId + $pageSize;
-$chatsquery = $con->prepare("SELECT * FROM `chatdata` WHERE `conversationid` = :id ORDER BY time DESC LIMIT $start,$end");
+$chatsquery = $con->prepare("SELECT * FROM `chatdata` WHERE `conversationid` = :id ORDER BY time DESC LIMIT $start,$pageSize");
 $chatsquery->execute(['id' => $conversationId]);
 $chats = $chatsquery->fetchAll();
 $data = [];
@@ -23,7 +22,7 @@ $chatauthquery->execute(['id' => $conversationId]);
 $chatauth = $chatauthquery->fetch();
 $toid = $chatauth['toid'];
 $fromid2 = $chatauth['fromid'];
-$sent = date("Y-m-d\TH:i:s\Z", $item['time']);
+$sent = date("Y-m-d\TH:i:s\Z", (int)$chat['time']);
 if($chat['readmes'] == 0){
 $read = false;
 }else{

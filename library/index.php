@@ -36,17 +36,17 @@ exit();
 }
 ?>
 <head data-machine-id="WEB2300">
-<title><? echo NoXSSPlz($items['name']); ?> - Void</title>
+<title><?php  echo NoXSSPlz($items['name']); ?> - Void</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="<? echo NoXSSPlz($items['description']); ?>" />
-<meta property="og:title" content="<? echo NoXSSPlz($items['name']); ?> - Void" />
+<meta name="description" content="<?php  echo NoXSSPlz($items['description']); ?>" />
+<meta property="og:title" content="<?php  echo NoXSSPlz($items['name']); ?> - Void" />
 <meta property="og:type" content="game" />
 <meta property="og:url" content="https://www.voidrev.us/library/?id=<?= $id; ?>" />
-<meta property="og:description" content="<? echo NoXSSPlz($items['description']); ?>" />
+<meta property="og:description" content="<?php  echo NoXSSPlz($items['description']); ?>" />
 <meta property="og:image" content="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>" />
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<? echo NoXSSPlz($items['name']); ?> - Void">
-<meta name="twitter:description" content="<? echo NoXSSPlz($items['description']); ?>">
+<meta name="twitter:title" content="<?php  echo NoXSSPlz($items['name']); ?> - Void">
+<meta name="twitter:description" content="<?php  echo NoXSSPlz($items['description']); ?>">
 <meta name="twitter:creator" content="">
 <link onerror='Roblox.BundleDetector && Roblox.BundleDetector.reportBundleError(this)' rel='stylesheet' href='https://www.voidrev.us/css/leanbase.css' />
 <link onerror='Roblox.BundleDetector && Roblox.BundleDetector.reportBundleError(this)' rel='stylesheet' href='https://www.voidrev.us/css/librarypage.css' />
@@ -113,7 +113,7 @@ data-current-time="<?=date("m/d/Y g:i:s A");?>">
 <span class="icon-checkmark-white-bold"></span>
 </div>
 <span>Item Owned</span>
-<? } ?>
+<?php  } ?>
 </div>
 </div>
 <div class="item-thumbnail-container ">
@@ -146,7 +146,7 @@ echo'
 <div class="MediaPlayerIcon icon-play" data-mediathumb-url="https://www.voidrev.us/asset/?id=<?=$items['realfileid'];?>" data-jplayer-version="2.9.2">
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 </div>
 <script type="text/javascript">
 (function () {
@@ -168,13 +168,13 @@ if ($items['Robux'] > 0) { ?>
 <span class="icon-robux wait-for-i18n-format-render"></span>
 <span class="text-robux-lg"><?php echo robloxNumberFormat($items['Robux']); ?></span>
 </div>
-<? } else { ?>
+<?php  } else { ?>
 <div class="text-label field-label price-label">Price</div>
 <div class="icon-text-wrapper clearfix icon-robux-price-container">
 <span class="text-robux-lg">Free</span>
 </div>
-<? } ?>
-<? } ?>
+<?php  } ?>
+<?php  } ?>
 </div>
 <div class="action-button">
 <?php if($number_of_rows > 0){echo'
@@ -190,7 +190,7 @@ if ($items['Robux'] > 0) { ?>
 </div>
 </div>
 <div class="clearfix item-mobile-description item-field-container">
-<pre class="description-content"><? echo NoXSSPlz($items['description']); ?></pre>
+<pre class="description-content"><?php  echo NoXSSPlz($items['description']); ?></pre>
 </div>
 <div class="clearfix item-type-field-container">
 <div class="text-label text-overflow field-label">Type</div>
@@ -209,7 +209,7 @@ if ($items['Robux'] > 0) { ?>
 <div class="text-label field-label">Sound ID</div>
 <span class="field-content"><?php echo ($items['realfileid']); ?></span>
 </div>
-<?
+<?php 
 }
 ?>
 <?php if($items['type2'] == "Decal"){
@@ -218,7 +218,7 @@ if ($items['Robux'] > 0) { ?>
 <div class="text-label field-label">Image ID</div>
 <span class="field-content"><?php echo ($items['realfileid']); ?></span>
 </div>
-<?
+<?php 
 }
 ?>
 <?php if($items['type2'] == "Mesh"){
@@ -227,7 +227,7 @@ if ($items['Robux'] > 0) { ?>
 <div class="text-label field-label">Mesh ID</div>
 <span class="field-content"><?php echo ($items['fileid']); ?></span>
 </div>
-<?
+<?php 
 }
 ?>
 <?php if($items['type2'] == "Video"){
@@ -236,7 +236,7 @@ if ($items['Robux'] > 0) { ?>
 <div class="text-label field-label">Video ID</div>
 <span class="field-content"><?php echo ($items['realfileid']); ?></span>
 </div>
-<?
+<?php 
 }
 ?>
 <div class="clearfix item-field-container">
@@ -256,7 +256,7 @@ if ($items['Robux'] > 0) { ?>
 <div class="tooltip-container" data-toggle="tooltip" title="" data-original-title="Add to Favorites">
 <a id="toggle-favorite" data-toggle-url="/v2/favorite/toggle" data-targetId="<?=$id;?>" data-isguest="False" data-favoriteType="Asset"
 data-signin-url="https://www.voidrev.us/newlogin?returnUrl=%2Flibrary%2F<?=$id;?>%2F<?php echo NOXSSPlz($items['name']); ?>">
-<span title="<? echo ($items['favorite']); ?>" class="text-favorite favoriteCount <? echo ($items['favorite']); ?>" id="result"><? echo ($items['favorite']); ?></span>
+<span title="<?php  echo ($items['favorite']); ?>" class="text-favorite favoriteCount <?php  echo ($items['favorite']); ?>" id="result"><?php  echo ($items['favorite']); ?></span>
 <div id="favorite-icon" class="icon-favorite "></div>
 </a>
 </div>
@@ -281,7 +281,7 @@ Configure
 Archive
 </a>
 </li>
-<? } ?>
+<?php  } ?>
 <li>
 <a id="report-item" class="abuse-report-modal" href="https://www.voidrev.us/abusereport/asset?id=<?=$id;?>&amp;RedirectUrl=https%3a%2f%2fwww.voidrev.us%2flibrary%2f<?=$id;?>%2f<?php echo NOXSSPlz($items['name']); ?>">
 Report Item

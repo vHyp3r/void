@@ -4,7 +4,7 @@ header('Content-Type: application/json; charset=UTF-8; X-Robots-Tag: noindex');
 $jsonData = file_get_contents('php://input');
 $data = json_decode($jsonData);
 $toid = (int)$data->participantUserId;
-$roblosec = filter_var($_COOKIE['_ROBLOSECURITY'], FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_FLAG_NO_ENCODE_QUOTES);
+$roblosec = filter_var($_COOKIE['_ROBLOSECURITY'] ?? '', FILTER_SANITIZE_FULL_SPECIAL_CHARS, FILTER_FLAG_NO_ENCODE_QUOTES);
 $usrquery = $con->prepare("SELECT * FROM `users` WHERE `ROBLOSECURITY` = :ROBLOSECURITY");
 $usrquery->execute(['ROBLOSECURITY' => $roblosec]);
 $usr = $usrquery->fetch();
@@ -28,9 +28,10 @@ $tadmin = true;
 }else{
 $tadmin = false;
 }
-$chatquery = $con->prepare("SELECT * FROM `chats` WHERE `toid` = :toid AND `fromid` = :fromid");
-$chatquery->execute(['toid' => $toid, 'fromid' => $userId]);
+$chatquery = $con->prepare("SELECT * FROM `chats` WHERE (`toid` = :toid AND `fromid` = :fromid) OR (`toid` = :toid2 AND `fromid` = :fromid2)");
+$chatquery->execute(['toid' => $toid, 'fromid' => $userId, 'toid2' => $userId, 'fromid2' => $toid]);
 $existing = $chatquery->fetch();
+$hasunread = false;
 if(!is_array($existing)){
 $startquery = $con->prepare('INSERT INTO `chats`(`toid`, `fromid`, `time`) VALUES (:toid, :fromid, :time)');
 $startquery->execute([

@@ -756,7 +756,7 @@ margin-top: 26px;
 <div>
 <div id="UserAvatar" class="thumbnail-holder" data-reset-enabled-every-page data-3d-thumbs-enabled
 data-url="<?=getUserThumbnail($con,$uID);?>" style="width:352px; height:352px;margin: 0 auto; position: relative;">
-<span class="thumbnail-span" data-3d-url="/avatar-thumbnail-3d/json?userId=<?=$uID;?>" data-js-files='https://www.voidrev.us/js/8f40869a77ab2bdc33f941eadeb6b9c4.js' ><img alt='<?echo NOXSSPlz($username);?>' class='' src='https://www.voidrev.us<?=getUserThumbnail($con,$uID);?>' style="width: 100%;height: 100%;" /></span>
+<span class="thumbnail-span" data-3d-url="/avatar-thumbnail-3d/json?userId=<?=$uID;?>" data-js-files='https://www.voidrev.us/js/8f40869a77ab2bdc33f941eadeb6b9c4.js' ><img alt='<?php echo NOXSSPlz($username);?>' class='' src='https://www.voidrev.us<?=getUserThumbnail($con,$uID);?>' style="width: 100%;height: 100%;" /></span>
 <span class="enable-three-dee btn-control btn-control-small" style="position: absolute;right: 80px;bottom: 0;"></span>
 </div>
 </div>
@@ -2186,17 +2186,17 @@ $("#PopupTorso").modal(colorPickerModalProperties);
 <div id="ctl00_ctl00_cphRoblox_cphMyRobloxContent_UpdatePanelWardrobe">
 <div class="CustomizeCharacterContainer">
 <div class="AttireCategory" style="text-align: center">
-<a class="AttireCategorySelector<?if($_GET['tab']=='heads'){echo'_selected';}?>" href="?tab=heads">Heads</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='faces'){echo'_selected';}?>" href="?tab=faces">Faces</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='accessories'){echo'_selected';}?>" href="?tab=accessories">Accessories</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='animations'){echo'_selected';}?>" href="?tab=animations">Animations</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='emotes'){echo'_selected';}?>" href="?tab=emotes">Emotes</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='tshirts'){echo'_selected';}?>" href="?tab=tshirts">T-Shirts</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='shirts'){echo'_selected';}?>" href="?tab=shirts">Shirts</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='pants'){echo'_selected';}?>" href="?tab=pants">Pants</a>
-<a class="AttireCategorySelector<?if($_GET['tab']=='gear'){echo'_selected';}?>" href="?tab=gear">Gear</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='heads'){echo'_selected';}?>" href="?tab=heads">Heads</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='faces'){echo'_selected';}?>" href="?tab=faces">Faces</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='accessories'){echo'_selected';}?>" href="?tab=accessories">Accessories</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='animations'){echo'_selected';}?>" href="?tab=animations">Animations</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='emotes'){echo'_selected';}?>" href="?tab=emotes">Emotes</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='tshirts'){echo'_selected';}?>" href="?tab=tshirts">T-Shirts</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='shirts'){echo'_selected';}?>" href="?tab=shirts">Shirts</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='pants'){echo'_selected';}?>" href="?tab=pants">Pants</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='gear'){echo'_selected';}?>" href="?tab=gear">Gear</a>
 <br />
-<a class="AttireCategorySelector<?if($_GET['tab']=='packages'){echo'_selected';}?>" href="?tab=packages">Packages</a>
+<a class="AttireCategorySelector<?php if($_GET['tab']=='packages'){echo'_selected';}?>" href="?tab=packages">Packages</a>
 <br />
 </div>
 <div class="AttireContent">
@@ -2229,7 +2229,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2238,7 +2238,7 @@ Body Parts | Package
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='gear'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Gear'");
@@ -2268,7 +2268,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2277,7 +2277,7 @@ Accessory | Gear
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='faces'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Face'");
@@ -2307,7 +2307,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2316,7 +2316,7 @@ Body Parts | Face
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='accessories'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Hat'");
@@ -2350,7 +2350,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2359,7 +2359,7 @@ Clothing | Hat
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='animations'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Animation'");
@@ -2393,7 +2393,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NoXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NoXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2402,7 +2402,7 @@ Animation
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='emotes'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Emote'");
@@ -2436,7 +2436,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NoXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NoXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2445,7 +2445,7 @@ Emote
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='shirts'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Shirt'");
@@ -2475,7 +2475,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2484,7 +2484,7 @@ Clothing | Shirts
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='tshirts'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'TShirt'");
@@ -2514,7 +2514,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2523,7 +2523,7 @@ Clothing | T-Shirts
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['tab']=='pants'){
 $ownquery = $con->prepare("SELECT * FROM `owneditems` WHERE `userid`='$uID' AND `item` = 'Pants'");
@@ -2553,7 +2553,7 @@ $wear = "Wear";
 </div>
 <div class="AssetDetails">
 <div class="AssetName">
-<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?echo NOXSSPlz($items['name']);?></a>
+<a title="click to view" class="notranslate" href="https://www.voidrev.us/library?id=<?=$items['id'];?>"><?php echo NOXSSPlz($items['name']);?></a>
 </div>
 <div class="AssetType">
 <span class="Label">Type:</span> <span class="Detail">
@@ -2562,7 +2562,7 @@ Clothing | Pants
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 </div>
 </div>
 </div>

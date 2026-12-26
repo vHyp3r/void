@@ -1,4 +1,9 @@
 <?php
+$requestUrl = $_SERVER['REQUEST_URI'];
+if (strpos($requestUrl, "media") === false) {
+require ($_SERVER['DOCUMENT_ROOT'].'/v1/gamesdata.php');
+exit();
+}
 header("Content-Type: application/json; charset=utf-8");
 include ($_SERVER['DOCUMENT_ROOT'].'/config/includes.php');
 if($_COOKIE['password'] || $_COOKIE['_ROBLOSECURITY']){

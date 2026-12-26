@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-if($_GET['apiKey'] != "21ee7df5-7d5b-4cef-83c9-36f92ea10aa5"){
+if(($_GET['apiKey'] ?? '') != "21ee7df5-7d5b-4cef-83c9-36f92ea10aa5"){
 ?>
 {
 "AllowVideoPreRoll": "True",
@@ -3366,6 +3366,6 @@ if($_GET['apiKey'] != "21ee7df5-7d5b-4cef-83c9-36f92ea10aa5"){
 "FFlagUseDevelopmentLuaGameDetails":true,
 "FFlagUseGameStateTypeInPluginManager":true
 }
-<?
+<?php 
 }
 ?>

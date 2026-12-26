@@ -212,7 +212,7 @@ data-loadmoreplacesurl="/library/get-universe-places">
 <label class="form-label" for="Name">Name</label>:
 </div>
 <div class="name-field-container">
-<input autofocus="" class="text-box text-box-medium universe-input" id="Name" maxlength="50" name="Name" type="text" value="<?echo NoXSSPlz($library['name']);?>" />
+<input autofocus="" class="text-box text-box-medium universe-input" id="Name" maxlength="50" name="Name" type="text" value="<?php echo NoXSSPlz($library['name']);?>" />
 <div class="tool-tip warning-text name-error" style="display: none">
 Name cannot be empty
 <img src="https://www.voidrev.us/img//77c4414271016f8257c136305b7888b4.png" class="right">
@@ -222,7 +222,7 @@ Name cannot be empty
 <label class="form-label" for="Description">Description</label>:
 </div>
 <div class="description-field-container">
-<textarea class="text-box text-area-medium" cols="51" id="Description" maxlength="1000" name="Description" value="<?echo NoXSSPlz($library['description']);?>" placeholder="<?echo NoXSSPlz($library['description']);?>" rows="3"></textarea>
+<textarea class="text-box text-area-medium" cols="51" id="Description" maxlength="1000" name="Description" value="<?php echo NoXSSPlz($library['description']);?>" placeholder="<?php echo NoXSSPlz($library['description']);?>" rows="3"></textarea>
 </div>
 <br />
 <?php
@@ -231,10 +231,10 @@ if ($library['type'] == "item"){ ?>
 <label class="form-label" for="Description">Robux</label>:
 </div>
 <div class="robux-field-container">
-<textarea class="text-box text-area-medium" id="Robux" maxlength="50" name="Robux" value="<?echo NoXSSPlz($library['Robux']);?>" placeholder="<?echo NoXSSPlz($library['Robux']);?>"></textarea>
+<textarea class="text-box text-area-medium" id="Robux" maxlength="50" name="Robux" value="<?php echo NoXSSPlz($library['Robux']);?>" placeholder="<?php echo NoXSSPlz($library['Robux']);?>"></textarea>
 </div>
 <br />
-<? } ?>
+<?php  } ?>
 <div class="universe-buttons">
 <a class="btn-medium btn-neutral configure-save-button" id="okButton">Save</a>
 <!-- <input class="btn-medium btn-neutral configure-save-button" id="okButton" type="submit" value="Save" name="wot" class="btn"> -->
@@ -263,7 +263,7 @@ Update a File:
 <a href="https://www.voidrev.us/games/place.php?id=<?=$getid;?>" class="universe-place" ><img class='universe-place-image' src='/img/games/<?=$icon;?>s.png'/></a>
 </div>
 <div class="universe-detail">
-<a href="https://www.voidrev.us/games/place.php?id=<?=$getid;?>"><?echo NoXSSPlz($library['name']);?></a>
+<a href="https://www.voidrev.us/games/place.php?id=<?=$getid;?>"><?php echo NoXSSPlz($library['name']);?></a>
 </div>
 <div class="clear"></div>
 </div>
@@ -282,7 +282,7 @@ Update a File:
 <a href="https://www.voidrev.us/games/<?=$getid;?>" class="universe-place" ><img class='universe-place-image' src=''/></a>
 </div>
 <div class="universe-detail">
-<a href="https://www.voidrev.us/games/<?=$getid;?>"><?echo NoXSSPlz($library['name']);?></a>
+<a href="https://www.voidrev.us/games/<?=$getid;?>"><?php echo NoXSSPlz($library['name']);?></a>
 </div>
 <div class="clear"></div>
 </div>

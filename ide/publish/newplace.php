@@ -34,20 +34,20 @@ PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD
 }elseif($ExperimentalTheme == "2016E"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/2016e.css"/>
-<?
+<?php 
 }elseif($ExperimentalTheme == "AprilFools"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/aprilfools.css"/>
-<?
+<?php 
 }elseif($ExperimentalTheme == "newtheme"){
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/newtheme.css"/>
-<?
+<?php 
 }else{
 ?>
 <link rel="stylesheet" href="https://www.voidrev.us/css/main2.css"/>
 <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600" rel="stylesheet" type="text/css">
-<?
+<?php 
 }
 ?>
 <title>Publish New Place</title>

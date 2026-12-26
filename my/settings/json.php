@@ -62,7 +62,7 @@ $InApp = (strpos(strtolower($userAgent), 'roblox') !== false) ? "true" : "false"
 "IsSetPasswordNotificationEnabled": false,
 "ChangePasswordRequiresTwoStepVerification": false,
 "ChangeEmailRequiresTwoStepVerification": false,
-"UserEmail": "<?echo NoXSSPlz($email);?>",
+"UserEmail": "<?php echo NoXSSPlz($email);?>",
 "IsEmailOnFile": <?=$onfile;?>,
 "UserEmailMasked": true,
 "IsEmailVerified": <?=$verified;?>,

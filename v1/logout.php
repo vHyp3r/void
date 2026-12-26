@@ -8,6 +8,7 @@ $parts = explode('=', $cookie);
 $name = trim($parts[0]);
 setcookie($name, '', - 24 * 60 * 60);
 setcookie($name, '', - 24 * 60 * 60, '/');
+setcookie($name, '', - 24 * 60 * 60, function_exists('voidProxyCookiePath') ? voidProxyCookiePath() : '/');
 setcookie($name, '', - 24 * 60 * 60, '/', '.voidrev.us');
 }
 }

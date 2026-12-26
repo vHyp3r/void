@@ -120,7 +120,7 @@ $public = "Private";
 }
 ?>
 {"allowPrivateServers":false,"privateServerPrice":null,"id":<?=$game['id'];?>,"name":"<?php echo strip_tags($game['name']);?>","universeAvatarType":"<?php echo $game['AvatarType'];?>","universeScaleType":"AllScales","universeAnimationType":"Standard","universeCollisionType":"OuterBox","universeBodyType":"Standard","universeJointPositioningType":"ArtistIntent","isArchived":false,"isFriendsOnly":false,"genre":"All","playableDevices":["Computer","Phone","Tablet"],"isForSale":false,"price":0,"isStudioAccessToApisAllowed":true,"privacyType":"<?=$public;?>"}
-<?
+<?php 
 }elseif(strpos($url, "places") !== false){
 $testurl = str_replace("/v1/universes/","",$url);
 $testurl = str_replace("/places","",$testurl);
@@ -135,7 +135,7 @@ $public = "Private";
 }
 ?>
 {"previousPageCursor":null,"nextPageCursor":null,"data":[{"id":<?=$placeId;?>,"universeId":<?=$placeId;?>,"name":"<?php echo strip_tags($game['name']);?>","description":"<?php echo strip_tags($game['description']);?>"}]}
-<?
+<?php 
 }else{
 $testurl = str_replace("/v1/universes/","",$url);
 $assetId = (int)$testurl;

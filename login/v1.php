@@ -1,16 +1,19 @@
 <?php
 include ($_SERVER['DOCUMENT_ROOT'] . '/config/includes.php');
 $headers = getallheaders();
-if ($user_agent == 'RobloxStudio/WinInet') {
+$userAgent = $headers['User-Agent'] ?? ($_SERVER['HTTP_USER_AGENT'] ?? '');
+$localDevelopment = getenv("VOID_LOCAL_DEV") === "1";
+if ($userAgent == 'RobloxStudio/WinInet') {
 $options = [
 'cost' => 10,
 ];
 $analyticsdata = password_hash("BJ@ynVL+ZP2xT-h8rXTPv@9yCbfS8Z%rb_TkCE^T=SUycJVjh6gaf8=92W7nvFtU", PASSWORD_BCRYPT, $options);
-setcookie("browserTrackerIds", $analyticsdata, time() + (460800 * 30), "/", '.voidrev.us');
+setcookie("browserTrackerIds", $analyticsdata, time() + (460800 * 30), $localDevelopment ? voidProxyCookiePath() : "/", $localDevelopment ? '' : '.voidrev.us');
 }
 header('Content-Type: application/json; charset=UTF-8; X-Robots-Tag: noindex');
 function processLoginForm($username, $password, $con, $headers)
 {
+global $localDevelopment, $userAgent;
 $username = urldecode($username);
 $password = urldecode($password);
 if ($username && $password) {
@@ -43,12 +46,20 @@ $roblosec = $check['ROBLOSECURITY'];
 $uID = $check['id'];
 $banvalue = $check['banned'];
 $isBanned = ($banvalue != 0) ? true : false;
+if ($localDevelopment) {
+setcookie("username", $username, time() + (460800 * 30), voidProxyCookiePath());
+setcookie("password", $password, time() + (460800 * 30), voidProxyCookiePath());
+setcookie("_ROBLOSECURITY", $roblosec, time() + (460800 * 30), voidProxyCookiePath());
+setcookie("access", "yes", time() + 24 * 60 * 60, voidProxyCookiePath());
+setcookie("RBXEventTrackerV2", "CreateDate=" . date('n/j/Y g:i:s A') . "&rbxid=" . $uID . "&browserid=" . $uID . "", time() + 24 * 60 * 60, voidProxyCookiePath());
+} else {
 setcookie("username", $username, time() + (460800 * 30), "/", '.voidrev.us');
 setcookie("password", $password, time() + (460800 * 30), "/", '.voidrev.us');
 setcookie(".ROBLOSECURITY", $roblosec, time() + (460800 * 30), "/", '.voidrev.us');
 setcookie("access", "yes", time() + 24 * 60 * 60, "/", '.voidrev.us');
 setcookie("RBXEventTrackerV2", "CreateDate=" . date('n/j/Y g:i:s A') . "&rbxid=" . $uID . "&browserid=" . $uID . "", time() + 24 * 60 * 60, "/", '.voidrev.us');
-if (strpos($headers['User-Agent'], "Android") !== false || strpos($headers['User-Agent'], "iPhone") !== false) {
+}
+if (strpos($userAgent, "Android") !== false || strpos($userAgent, "iPhone") !== false) {
 $response = [
 "membershipType" => 4,
 "username" => $username,

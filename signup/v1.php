@@ -89,10 +89,10 @@ $usr = $usrquery->fetch();
 $uID = $usr['id'];
 $roblosec = $usr['ROBLOSECURITY'];
 if ($localDevelopment) {
-    setcookie("username", $username, time() + (460800* 30), "/");
-    setcookie("password", $password, time() + (460800* 30), "/");
-    setcookie("_ROBLOSECURITY", $roblosec, time() + (460800* 30), "/");
-    setcookie("access", "yes", time() + 24 * 60 * 60, "/");
+    setcookie("username", $username, time() + (460800* 30), voidProxyCookiePath());
+    setcookie("password", $password, time() + (460800* 30), voidProxyCookiePath());
+    setcookie("_ROBLOSECURITY", $roblosec, time() + (460800* 30), voidProxyCookiePath());
+    setcookie("access", "yes", time() + 24 * 60 * 60, voidProxyCookiePath());
 } else {
     setcookie("username", $username, time() + (460800* 30), "/", '.voidrev.us');
     setcookie("password", $password, time() + (460800* 30), "/", '.voidrev.us');

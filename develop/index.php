@@ -65,7 +65,7 @@ $con->exec($iconidupdate);
 $idupdate = "UPDATE `games` SET `id` = '$key' WHERE `id`='$startPlaceId'";
 $con->exec($idupdate);
 // Okay we're done, update the id and exit.
-header("Location: https://www.voidrev.us/develop/?Page=universes");
+header("Location: " . (getenv("VOID_LOCAL_DEV") === "1" ? "/develop/?Page=universes" : "https://www.voidrev.us/develop/?Page=universes"));
 exit();
 }
 }
@@ -81,7 +81,7 @@ $file = $adexist['randident'];
 $adupdate = "DELETE FROM `ads` WHERE `id`='$adid' AND `creatorid` = '$uID'";
 $con->exec($adupdate);
 unlink($_SERVER['DOCUMENT_ROOT'].'/img/ads/'.$file.'.png');
-header("Location: https://www.voidrev.us/develop/?Page=userads");
+header("Location: " . (getenv("VOID_LOCAL_DEV") === "1" ? "/develop/?Page=userads" : "https://www.voidrev.us/develop/?Page=userads"));
 exit();
 }elseif($_GET['Page'] == "videoads"){
 // $_GET['remove'] contains the $adid, execeute a delete request with the $adid but for security purposes check with the $uID too.
@@ -93,7 +93,7 @@ $file = $adexist['id'];
 $adupdate = "DELETE FROM `videoads` WHERE `id`='$adid' AND `creatorid` = '$uID'";
 $con->exec($adupdate);
 unlink($_SERVER['DOCUMENT_ROOT'].'/videos/'.$file.'.mp4');
-header("Location: https://www.voidrev.us/develop/?Page=videoads");
+header("Location: " . (getenv("VOID_LOCAL_DEV") === "1" ? "/develop/?Page=videoads" : "https://www.voidrev.us/develop/?Page=videoads"));
 exit();
 }
 if($_GET['Page'] == "universes"){
@@ -110,7 +110,7 @@ $active = 0;
 // Update active and again check for gameid, and creatorid.
 $gameupdate = "UPDATE `games` SET `active` = '$active' WHERE `id` = '$gameid' AND `creatorid` = '$uID'";
 $con->exec($gameupdate);
-header("Location: https://www.voidrev.us/develop/?Page=universes");
+header("Location: " . (getenv("VOID_LOCAL_DEV") === "1" ? "/develop/?Page=universes" : "https://www.voidrev.us/develop/?Page=universes"));
 exit();
 }
 }
@@ -300,32 +300,32 @@ Library
 <tbody>
 <tr>
 <td class="menu-area divider-right">
-<a href="https://www.voidrev.us/develop?Page=universes" class="tab-item <?if($_GET['Page'] == 'universes'){echo'tab-item-selected';}?>">Games</a>
-<a href="https://www.voidrev.us/develop?Page=models" class="tab-item <?if($_GET['Page'] == 'models'){echo'tab-item-selected';}?>">Models</a>
-<a href="https://www.voidrev.us/develop?Page=decals" class="tab-item <?if($_GET['Page'] == 'decals'){echo'tab-item-selected';}?>">Decals</a>
-<a href="https://www.voidrev.us/develop?Page=badges" class="tab-item <?if($_GET['Page'] == 'badges'){echo'tab-item-selected';}?>">Badges</a>
-<a href="https://www.voidrev.us/develop?Page=game-passes" class="tab-item <?if($_GET['Page'] == 'game-passes'){echo'tab-item-selected';}?>">Passes</a>
-<a href="https://www.voidrev.us/develop?Page=audios" class="tab-item <?if($_GET['Page'] == 'audios'){echo'tab-item-selected';}?>">Audio</a>
+<a href="https://www.voidrev.us/develop?Page=universes" class="tab-item <?php if($_GET['Page'] == 'universes'){echo'tab-item-selected';}?>">Games</a>
+<a href="https://www.voidrev.us/develop?Page=models" class="tab-item <?php if($_GET['Page'] == 'models'){echo'tab-item-selected';}?>">Models</a>
+<a href="https://www.voidrev.us/develop?Page=decals" class="tab-item <?php if($_GET['Page'] == 'decals'){echo'tab-item-selected';}?>">Decals</a>
+<a href="https://www.voidrev.us/develop?Page=badges" class="tab-item <?php if($_GET['Page'] == 'badges'){echo'tab-item-selected';}?>">Badges</a>
+<a href="https://www.voidrev.us/develop?Page=game-passes" class="tab-item <?php if($_GET['Page'] == 'game-passes'){echo'tab-item-selected';}?>">Passes</a>
+<a href="https://www.voidrev.us/develop?Page=audios" class="tab-item <?php if($_GET['Page'] == 'audios'){echo'tab-item-selected';}?>">Audio</a>
 <?php
 if($CanSee2020){
 ?>
-<a href="https://www.voidrev.us/develop?Page=videos" class="tab-item <?if($_GET['Page'] == 'videos'){echo'tab-item-selected';}?>">Videos</a>
-<?
+<a href="https://www.voidrev.us/develop?Page=videos" class="tab-item <?php if($_GET['Page'] == 'videos'){echo'tab-item-selected';}?>">Videos</a>
+<?php 
 }
 ?>
-<a href="https://www.voidrev.us/develop?Page=meshes" class="tab-item <?if($_GET['Page'] == 'meshes'){echo'tab-item-selected';}?>">Meshes</a>
-<a href="https://www.voidrev.us/develop?Page=userads" class="tab-item <?if($_GET['Page'] == 'userads'){echo'tab-item-selected';}?>">User Ads</a>
-<a href="https://www.voidrev.us/develop?Page=shirts" class="tab-item <?if($_GET['Page'] == 'shirts'){echo'tab-item-selected';}?>">Shirts</a>
-<a href="https://www.voidrev.us/develop?Page=tshirts" class="tab-item <?if($_GET['Page'] == 'tshirts'){echo'tab-item-selected';}?>">T-Shirts</a>
-<a href="https://www.voidrev.us/develop?Page=pants" class="tab-item <?if($_GET['Page'] == 'pants'){echo'tab-item-selected';}?>">Pants</a>
-<a href="https://www.voidrev.us/develop?Page=faces" class="tab-item <?if($_GET['Page'] == 'faces'){echo'tab-item-selected';}?>">Faces</a>
+<a href="https://www.voidrev.us/develop?Page=meshes" class="tab-item <?php if($_GET['Page'] == 'meshes'){echo'tab-item-selected';}?>">Meshes</a>
+<a href="https://www.voidrev.us/develop?Page=userads" class="tab-item <?php if($_GET['Page'] == 'userads'){echo'tab-item-selected';}?>">User Ads</a>
+<a href="https://www.voidrev.us/develop?Page=shirts" class="tab-item <?php if($_GET['Page'] == 'shirts'){echo'tab-item-selected';}?>">Shirts</a>
+<a href="https://www.voidrev.us/develop?Page=tshirts" class="tab-item <?php if($_GET['Page'] == 'tshirts'){echo'tab-item-selected';}?>">T-Shirts</a>
+<a href="https://www.voidrev.us/develop?Page=pants" class="tab-item <?php if($_GET['Page'] == 'pants'){echo'tab-item-selected';}?>">Pants</a>
+<a href="https://www.voidrev.us/develop?Page=faces" class="tab-item <?php if($_GET['Page'] == 'faces'){echo'tab-item-selected';}?>">Faces</a>
 <?php if($hatcreator == 1){ ?>
-<a href="https://www.voidrev.us/develop?Page=hats" class="tab-item <?if($_GET['Page'] == 'hats'){echo'tab-item-selected';}?>">Hats</a>
-<a href="https://www.voidrev.us/develop?Page=gears" class="tab-item <?if($_GET['Page'] == 'gears'){echo'tab-item-selected';}?>">Gears</a>
-<a href="https://www.voidrev.us/develop?Page=packages" class="tab-item <?if($_GET['Page'] == 'packages'){echo'tab-item-selected';}?>">Packages</a>
-<a href="https://www.voidrev.us/develop?Page=animations" class="tab-item <?if($_GET['Page'] == 'animations'){echo'tab-item-selected';}?>">Animations</a>
-<a href="https://www.voidrev.us/develop?Page=emotes" class="tab-item tab-item-disabled <?if($_GET['Page'] == 'emotes'){echo'tab-item-selected';}?>">Emotes</a>
-<? } ?>
+<a href="https://www.voidrev.us/develop?Page=hats" class="tab-item <?php if($_GET['Page'] == 'hats'){echo'tab-item-selected';}?>">Hats</a>
+<a href="https://www.voidrev.us/develop?Page=gears" class="tab-item <?php if($_GET['Page'] == 'gears'){echo'tab-item-selected';}?>">Gears</a>
+<a href="https://www.voidrev.us/develop?Page=packages" class="tab-item <?php if($_GET['Page'] == 'packages'){echo'tab-item-selected';}?>">Packages</a>
+<a href="https://www.voidrev.us/develop?Page=animations" class="tab-item <?php if($_GET['Page'] == 'animations'){echo'tab-item-selected';}?>">Animations</a>
+<a href="https://www.voidrev.us/develop?Page=emotes" class="tab-item tab-item-disabled <?php if($_GET['Page'] == 'emotes'){echo'tab-item-selected';}?>">Emotes</a>
+<?php  } ?>
 </td>
 <?php if($_GET['Page'] == 'universes'){ ?>
 <td class="content-area ">
@@ -357,12 +357,12 @@ $icon = getPlaceIcon($con,$id,true);
 <tbody>
 <tr>
 <td class="image-col universe-image-col" style="text-align: center">
-<a href="https://www.voidrev.us/games/<?=$id;?>/<?echo NoXSSPlz(str_replace(" ","-",$name));?>" class="game-image">
-<img src="https://www.voidrev.us/img/games/<?=$icon;?>s.png" alt="<?echo NoXSSPlz($name);?>">
+<a href="https://www.voidrev.us/games/<?=$id;?>/<?php echo NoXSSPlz(str_replace(" ","-",$name));?>" class="game-image">
+<img src="https://www.voidrev.us/img/games/<?=$icon;?>s.png" alt="<?php echo NoXSSPlz($name);?>">
 </a>
 </td>
 <td class="universe-name-col">
-<a class="title" href="https://www.voidrev.us/games/<?=$id;?>/<?echo NoXSSPlz(str_replace(" ","-",$name));?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/games/<?=$id;?>/<?php echo NoXSSPlz(str_replace(" ","-",$name));?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -382,7 +382,7 @@ $icon = getPlaceIcon($con,$id,true);
 </tbody>
 </table>
 <div class="separator"></div>
-<? } ?>
+<?php  } ?>
 <div class="GenericModal modalPopup unifiedModal smallModal" style="display: none;">
 <div class="Title"></div>
 <div class="GenericModalBody">
@@ -405,7 +405,7 @@ Roblox.BuildPage.AlertURL =
 </script>
 </div>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'audios'){ ?>
 <td class="content-area ">
 <h2>Create a Audio</h2>
@@ -438,7 +438,7 @@ $date = $audios['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -451,7 +451,7 @@ $date = $audios['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -463,7 +463,7 @@ $date = $audios['updated'];
 </tr>
 </tbody>
 </table>
-<? } ?>
+<?php  } ?>
 </div>
 <div class="build-loading-container" style="display: none;">
 <div class="buildpage-loading-container">
@@ -471,7 +471,7 @@ $date = $audios['updated'];
 </div>
 </div>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'userads'){ ?>
 <td class="content-area ">
 <h2>Create an Ad</h2>
@@ -544,7 +544,7 @@ $gamename = $games['name'];
 </div>
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 </div>
 <div class="build-loading-container" style="display: none;">
 <div class="buildpage-loading-container">
@@ -552,7 +552,7 @@ $gamename = $games['name'];
 </div>
 </div>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'videoads'){ ?>
 <td class="content-area ">
 <h2>Create an Video Ad</h2>
@@ -614,7 +614,7 @@ $gamename = $games['name'];
 </div>
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 </div>
 <div class="build-loading-container" style="display: none;">
 <div class="buildpage-loading-container">
@@ -622,7 +622,7 @@ $gamename = $games['name'];
 </div>
 </div>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'models'){ ?>
 <td class="content-area ">
 <h2>Models</h2>
@@ -649,7 +649,7 @@ $date = $models['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -662,7 +662,7 @@ $date = $models['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -674,7 +674,7 @@ $date = $models['updated'];
 </tr>
 </tbody>
 </table>
-<? } ?>
+<?php  } ?>
 </div>
 <div class="build-loading-container" style="display: none;">
 <div class="buildpage-loading-container">
@@ -682,8 +682,8 @@ $date = $models['updated'];
 </div>
 </div>
 </td>
-<? } ?>
-<? if($_GET['Page'] == "decals"){ ?>
+<?php  } ?>
+<?php  if($_GET['Page'] == "decals"){ ?>
 <td class="content-area ">
 <h2>Create a Decal</h2>
 <iframe id="upload-iframe" class="place-specific-assets my-upload-iframe" src="/build/upload?assetTypeId=13&amp;GroupId=&amp;targetPlaceId=" frameborder="0" scrolling="no" data-target-universe-id=""></iframe>
@@ -716,7 +716,7 @@ $date = $decals['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -729,7 +729,7 @@ $date = $decals['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -741,9 +741,9 @@ $date = $decals['updated'];
 </tr>
 </tbody>
 </table>
-<? } ?>
-<? } ?>
-<? if($_GET['Page'] == "videos" && $CanSee2020){ ?>
+<?php  } ?>
+<?php  } ?>
+<?php  if($_GET['Page'] == "videos" && $CanSee2020){ ?>
 <td class="content-area ">
 <h2>Create a Video</h2>
 <iframe id="upload-iframe" class="place-specific-assets my-upload-iframe" src="/build/upload?assetTypeId=63&amp;GroupId=&amp;targetPlaceId=" frameborder="0" scrolling="no" data-target-universe-id=""></iframe>
@@ -777,7 +777,7 @@ $realfileid = $videos['realfileid'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><video style="max-width:100px;" src="https://www.voidrev.us/asset/?id=<?=$realfileid;?>" controls preload="none"></video></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -800,8 +800,8 @@ $realfileid = $videos['realfileid'];
 </tr>
 </tbody>
 </table>
-<? } ?>
-<? } ?>
+<?php  } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'shirts'){ ?>
 <td class="content-area ">
 <h2>Create a Shirt</h2>
@@ -834,7 +834,7 @@ $date = $shirts['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -847,7 +847,7 @@ $date = $shirts['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -892,7 +892,7 @@ $date = $tshirts['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -905,7 +905,7 @@ $date = $tshirts['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -950,7 +950,7 @@ $date = $animations['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -963,7 +963,7 @@ $date = $animations['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1008,7 +1008,7 @@ $date = $tshirts['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1021,7 +1021,7 @@ $date = $tshirts['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1067,7 +1067,7 @@ $date = $hats['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1080,7 +1080,7 @@ $date = $hats['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1125,7 +1125,7 @@ $date = $gears['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1138,7 +1138,7 @@ $date = $gears['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1183,7 +1183,7 @@ $date = $packages['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo htmlspecialchars($name, ENT_QUOTES, 'UTF-8');?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1196,7 +1196,7 @@ $date = $packages['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1241,7 +1241,7 @@ $date = $pants['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1254,7 +1254,7 @@ $date = $pants['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1266,7 +1266,7 @@ $date = $pants['updated'];
 </tr>
 </tbody>
 </table>
-<? } ?>
+<?php  } ?>
 </div>
 <div class="build-loading-container" style="display: none;">
 <div class="buildpage-loading-container">
@@ -1274,7 +1274,7 @@ $date = $pants['updated'];
 </div>
 </div>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Page'] == 'faces'){ ?>
 <td class="content-area ">
 <h2>Create a Face</h2>
@@ -1307,7 +1307,7 @@ $date = $faces['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1320,7 +1320,7 @@ $date = $faces['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1332,7 +1332,7 @@ $date = $faces['updated'];
 </tr>
 </tbody>
 </table>
-<? }} ?>
+<?php  }} ?>
 <?php if($_GET['Page'] == 'game-passes'){ ?>
 <td class="content-area ">
 <h2>Create a Gamepass</h2>
@@ -1365,7 +1365,7 @@ $date = $passes['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1378,7 +1378,7 @@ $date = $passes['updated'];
 </td>
 <td class="stats-col">
 <div class="totals-label">Total Sales:
-<span><?echo ($sold);?></span></div>
+<span><?php echo ($sold);?></span></div>
 <div class="totals-label">Last 7 days:
 <span>?</span></div>
 </td>
@@ -1424,7 +1424,7 @@ $date = $badges['updated'];
 <a href="https://www.voidrev.us/library?id=<?=$id;?>" class="item-image"><img class="" src="https://www.voidrev.us<?=getModelThumbnail($con,$id);?>"></a>
 </td>
 <td class="name-col">
-<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?echo NoXSSPlz($name);?></a>
+<a class="title" href="https://www.voidrev.us/library?id=<?=$id;?>"><?php echo NoXSSPlz($name);?></a>
 <table class="details-table">
 <tbody>
 <tr>
@@ -1442,7 +1442,7 @@ $badgequery->execute(['badgeId' => $id]);
 $badgecount = $badgequery->fetchColumn();
 ?>
 <div class="totals-label">Total Won:
-<span><?echo NoXSSPlz($badgecount);?></span></div>
+<span><?php echo NoXSSPlz($badgecount);?></span></div>
 <div class="totals-label">Yesterday:
 <span>?</span></div>
 </td>

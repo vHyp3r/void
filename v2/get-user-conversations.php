@@ -11,12 +11,9 @@ $pageSize = isset($_GET['pageSize']) ? max(1, (int)$_GET['pageSize']) : 30; // D
 $pageNumber = isset($_GET['pageNumber']) ? max(1, (int)$_GET['pageNumber']) : 1; // Default to 1 if not provided
 // Calculate the starting and ending indices for pagination
 $start = ($pageNumber - 1) * $pageSize;
-$end = $start + $pageSize;
-$isfriendquery = $con->prepare("SELECT * FROM `chats` WHERE (`toid` = :toid OR `fromid` = :fromid) ORDER BY time DESC LIMIT :start, :end");
+$isfriendquery = $con->prepare("SELECT * FROM `chats` WHERE (`toid` = :toid OR `fromid` = :fromid) ORDER BY time DESC LIMIT $start, $pageSize");
 $isfriendquery->bindValue(':toid', $userId, PDO::PARAM_INT);
 $isfriendquery->bindValue(':fromid', $userId, PDO::PARAM_INT);
-$isfriendquery->bindValue(':start', $start, PDO::PARAM_INT);
-$isfriendquery->bindValue(':end', $end, PDO::PARAM_INT);
 $isfriendquery->execute();
 $fetchResult = $isfriendquery->fetchAll();
 $data = [];

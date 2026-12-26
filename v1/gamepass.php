@@ -47,6 +47,29 @@ $json = json_encode($data);
 echo $json;
 exit();
 }
+if (preg_match('~^/v1/users/([0-9]+)/?$~', parse_url($url, PHP_URL_PATH), $userMatch)) {
+$targetId = (int)$userMatch[1];
+$userQuery = $con->prepare("SELECT * FROM `users` WHERE `id` = :id");
+$userQuery->execute(['id' => $targetId]);
+$targetUser = $userQuery->fetch(PDO::FETCH_ASSOC);
+if (!is_array($targetUser)) {
+http_response_code(404);
+echo json_encode(['errors' => ['code' => 3, 'message' => 'The user id is invalid.']]);
+exit();
+}
+$displayName = !empty($targetUser['displayname']) ? $targetUser['displayname'] : $targetUser['username'];
+echo json_encode([
+'id' => (int)$targetUser['id'],
+'name' => $targetUser['username'],
+'displayName' => $displayName,
+'description' => (string)($targetUser['about'] ?? ''),
+'created' => date('Y-m-d\TH:i:s\Z', (int)$targetUser['time']),
+'isBanned' => ((int)$targetUser['banned'] > 0),
+'externalAppDisplayName' => null,
+'hasVerifiedBadge' => ((int)$targetUser['Admin'] === 1)
+]);
+exit();
+}
 if (strpos($url, "authenticated") !== false) {
 echo'{"id":'.$userId.',"name":"'.$usr['username'].'","displayName":"'.$usr['username'].'"}';
 exit();

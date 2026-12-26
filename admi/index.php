@@ -163,7 +163,7 @@ color:red;
 <span class="text-lead">Website Control</span>
 </a>
 </li>
-<? } ?>
+<?php  } ?>
 <li id="tab-statistics" class="rbx-tab tab-statistics <?php if($_GET['tab'] === 'Statistics'){echo'active';}?>" onclick="location.replace('https://www.voidrev.us/admi/?tab=Statistics&item=Users')">
 <a class="rbx-tab-heading" href="https://www.voidrev.us/admi/?tab=Statistics&item=Users">
 <span class="text-lead">Statistics</span>
@@ -368,12 +368,12 @@ echo "<li>{$bandate} - {$banreason} By {$bannedby}</li>";
 </div>
 </td>
 </tr>
-<? } ?>
+<?php  } ?>
 </tbody>
 </table>
 </form>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['item'] === "Games"){ ?>
 <td class="content-area ">
 <table class="section-header">
@@ -430,7 +430,7 @@ border-color: #c00;
 </table>
 </form>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['item'] === "Library"){ ?>
 <td class="content-area ">
 <table class="section-header">
@@ -486,7 +486,7 @@ border-color: #c00;
 </table>
 </form>
 </td>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['item'] === "Reports"){ ?>
 <style>
 th{
@@ -559,14 +559,14 @@ $created = $reports['created'];
 <?=$created;?>ㅤ
 </td>
 </tr>
-<? } ?>
+<?php  } ?>
 </tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['item'] === "Approval"){ ?>
 <td class="content-area ">
 <table class="section-header">
@@ -599,12 +599,12 @@ $isflagged = $creatordata['creationflagged'];
 <tr>
 <td class="image-col" title="<?php echo NoXSSPlz($name);?>" rowspan="3">
 <a href="<?=$link;?>" class="item-image ad-image">
-<?php if($items['type2'] == "Shirt" || $items['type2'] == "Pants" || $items['type2'] == "Decal" || $items['type2'] == "TShirt" || $items['type2'] == "Face"){ ?><img style="max-width:75px;max-height:75px;" src="https://www.voidrev.us/asset/?id=<?=$items['realfileid'];?>" <?php }elseif($items['type2'] == "Hat" || $items['type2'] == "Mesh" || $items['type2'] == "Gamepass" || $items['type2'] == "Badge"){?><img style="max-width:75px;max-height:75px;" src="https://www.voidrev.us/model-thumbnails?assetId=<?=$items['id'];?>&bypassadminpanel=true"<?}elseif($items['type2'] == "Sound"){?><audio style="max-width:250px;" controls preload="none">
+<?php if($items['type2'] == "Shirt" || $items['type2'] == "Pants" || $items['type2'] == "Decal" || $items['type2'] == "TShirt" || $items['type2'] == "Face"){ ?><img style="max-width:75px;max-height:75px;" src="https://www.voidrev.us/asset/?id=<?=$items['realfileid'];?>" <?php }elseif($items['type2'] == "Hat" || $items['type2'] == "Mesh" || $items['type2'] == "Gamepass" || $items['type2'] == "Badge"){?><img style="max-width:75px;max-height:75px;" src="https://www.voidrev.us/model-thumbnails?assetId=<?=$items['id'];?>&bypassadminpanel=true"<?php }elseif($items['type2'] == "Sound"){?><audio style="max-width:250px;" controls preload="none">
 <source src="http://www.voidrev.us/asset?id=<?=$items['realfileid'];?>">
 Your browser does not support the audio element.
-</audio><?}elseif($items['type2'] == "Video"){?>
+</audio><?php }elseif($items['type2'] == "Video"){?>
 <video src="https://www.voidrev.us/asset/?id=<?=$items['realfileid'];?>&adminpanel=true" controls preload="none" class="item-image video-process"></video>
-<? } ?>
+<?php  } ?>
 </a>
 </td>
 <td class="universe-name-col">
@@ -636,7 +636,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? } ?>
+<?php  } ?>
 <?php
 $itemquery = $con->prepare("SELECT * FROM `ads` WHERE `approved`='0'ORDER BY id DESC LIMIT 10");
 $itemquery->execute();
@@ -695,7 +695,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? } ?>
+<?php  } ?>
 <?php
 $itemquery = $con->prepare("SELECT * FROM `videoads` WHERE `approved`='0'ORDER BY id DESC LIMIT 10");
 $itemquery->execute();
@@ -758,7 +758,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? } ?>
+<?php  } ?>
 <?php
 $itemquery = $con->prepare("SELECT id,name,version,creatorid,thumbnail1 FROM `games` WHERE `thumb1approved` = '0' ORDER BY created DESC LIMIT 10");
 $itemquery->execute();
@@ -811,7 +811,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? }} ?>
+<?php  }} ?>
 <?php
 $itemquery = $con->prepare("SELECT id,name,version,creatorid,thumbnail2 FROM `games` WHERE `thumb2approved` = '0' ORDER BY created DESC LIMIT 10");
 $itemquery->execute();
@@ -864,7 +864,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? }} ?>
+<?php  }} ?>
 <?php
 $itemquery = $con->prepare("SELECT id,name,version,creatorid,thumbnail3 FROM `games` WHERE `thumb3approved` = '0' ORDER BY created DESC LIMIT 10");
 $itemquery->execute();
@@ -917,7 +917,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? }} ?>
+<?php  }} ?>
 <?php
 $itemquery = $con->prepare("SELECT id,name,version,creatorid,icon FROM `games` WHERE `icon`='-1' AND `approved` = '0' ORDER BY updated DESC LIMIT 10");
 $itemquery->execute();
@@ -969,7 +969,7 @@ background-image:none!important
 </tbody>
 </table>
 </form>
-<? } ?>
+<?php  } ?>
 <div class="separator"></div>
 </div>
 </td>
@@ -979,7 +979,7 @@ background-image:none!important
 </table>
 </form>
 </td>
-<? } ?>
+<?php  } ?>
 </tr>
 </tbody>
 </table>
@@ -1010,7 +1010,7 @@ Roblox.BuildPage.AlertURL =
 </tbody>
 </table>
 </div>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['tab'] === "GameServers" && $SuperAdmin == 1){ ?>
 <div class="BuildPageContent" data-groupid="">
 <table id="build-page" data-asset-type-id="" data-edit-opens-studio="True">
@@ -1103,15 +1103,15 @@ Close
 </div>
 </td>
 </tr>
-<? } ?>
+<?php  } ?>
 </tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
-<? } ?>
-<? } ?>
+<?php  } ?>
+<?php  } ?>
 <?php if($_GET['tab'] === "WebsiteControl" && $SuperAdmin == 1){ ?>
 <div class="BuildPageContent" data-groupid="">
 <table id="build-page" data-asset-type-id="" data-edit-opens-studio="True">
@@ -1170,7 +1170,7 @@ border-color: #c00;
 </div>
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['item'] === "Promocodes"){ ?>
 <style>
 th{
@@ -1228,8 +1228,8 @@ text-align:left;
 </div>
 </div>
 </div>
-<? } ?>
-<? } ?>
+<?php  } ?>
+<?php  } ?>
 <?php if($_GET['tab'] === "Statistics"){ ?>
 <div class="BuildPageContent" data-groupid="">
 <table id="build-page" data-asset-type-id="" data-edit-opens-studio="True">
@@ -1305,15 +1305,15 @@ $joindate = $users['trn_date'];
 <?php echo date("M d, Y | h:i A (T)", $joindate); ?>
 </td>
 </tr>
-<? } ?>
+<?php  } ?>
 </tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
-<? } ?>
-<? } ?>
+<?php  } ?>
+<?php  } ?>
 </div>
 </div>
 <script type='text/javascript' src='https://www.voidrev.us/js/e20b65b5f3876e969af34b10d11a9b8d.js'></script>

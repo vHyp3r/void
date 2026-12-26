@@ -81,8 +81,11 @@ return $locale;
 }
 if(!function_exists('getUserData')){
 function getUserData($con) {
-$password = urldecode($_COOKIE['password']);
-$roblosec = urldecode($_COOKIE['_ROBLOSECURITY']);
+$password = isset($_COOKIE['password']) ? urldecode($_COOKIE['password']) : '';
+$roblosec = isset($_COOKIE['_ROBLOSECURITY']) ? urldecode($_COOKIE['_ROBLOSECURITY']) : '';
+if ($password === '' && $roblosec === '') {
+return false;
+}
 $stmt = $con->prepare("SELECT * FROM `users` WHERE `password` = :password OR `ROBLOSECURITY` = :roblosec");
 $stmt->bindParam(':password', $password, PDO::PARAM_STR);
 $stmt->bindParam(':roblosec', $roblosec, PDO::PARAM_STR);
@@ -341,6 +344,39 @@ $placequery = $con->prepare("SELECT MaxPlayers FROM `games` WHERE `id` = :id");
 $placequery->execute(['id' => $gameid]);
 $place = $placequery->fetch();
 return $place['MaxPlayers'];
+}
+}
+if(!function_exists('voidSetLoginCookies')){
+function voidSetLoginCookies($username, $password, $roblosec, $uID) {
+$local = getenv('VOID_LOCAL_DEV') === '1';
+$domain = $local ? '' : '.voidrev.us';
+$path = $local && function_exists('voidProxyCookiePath') ? voidProxyCookiePath() : '/';
+$expires = time() + (460800 * 30);
+setcookie('username', $username, $expires, $path, $domain);
+setcookie('password', $password, $expires, $path, $domain);
+setcookie($local ? '_ROBLOSECURITY' : '.ROBLOSECURITY', $roblosec, $expires, $path, $domain);
+setcookie($local ? '_RBXID' : '.RBXID', $roblosec, $expires, $path, $domain);
+setcookie('access', 'yes', time() + 24 * 60 * 60, $path, $domain);
+setcookie('RBXEventTrackerV2', 'CreateDate=' . date('n/j/Y g:i:s A') . '&rbxid=' . $uID . '&browserid=' . $uID, time() + 24 * 60 * 60, $path, $domain);
+}
+}
+if(!function_exists('voidAuthenticateUser')){
+function voidAuthenticateUser($con, $username, $password) {
+$username = urldecode((string)$username);
+$password = urldecode((string)$password);
+if ($username === '' || $password === '') {
+return ['error' => 'Incorrect username.', 'status' => 403];
+}
+$query = $con->prepare("SELECT * FROM `users` WHERE `username` = :username");
+$query->execute(['username' => $username]);
+$user = $query->fetch(PDO::FETCH_ASSOC);
+if (!is_array($user)) {
+return ['error' => 'Incorrect username.', 'status' => 403];
+}
+if (!password_verify($password, $user['password'])) {
+return ['error' => 'Incorrect password. Please try again.', 'status' => 403];
+}
+return ['user' => $user, 'password' => $user['password']];
 }
 }
 ?>

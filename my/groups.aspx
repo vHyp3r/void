@@ -1,3 +1,4 @@
 <?php
-die(header("Location: /groups/1/"));
+header("Location: /groups/1/");
+exit();
 ?>

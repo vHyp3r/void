@@ -93,7 +93,7 @@ $Roles = "[]";
 }
 if($MembType == "None"){$MembValue = 0;}elseif($MembType == "BuildersClub"){$MembValue = 1;}elseif($MembType == "TurboBuildersClub"){$MembValue = 2;}elseif($MembType == "OutrageousBuildersClub"){$MembValue = 3;}elseif($MembType == "Premium"){$MembValue = 4;}
 ?>
-{"UserId":<?=$uID;?>,"Username":"<?echo NoXSSPlz($username);?>","DisplayName":"<?echo NoXSSPlz($displayname);?>","HasPasswordSet":true,"Email":null,"AgeBracket":0,"Roles":<?=$Roles;?>,"MembershipType":<?=$MembValue;?>,"RobuxBalance":<?=$robux;?>,"NotificationCount":0,"EmailNotificationEnabled":false,"PasswordNotificationEnabled":false}
+{"UserId":<?=$uID;?>,"Username":"<?php echo NoXSSPlz($username);?>","DisplayName":"<?php echo NoXSSPlz($displayname);?>","HasPasswordSet":true,"Email":null,"AgeBracket":0,"Roles":<?=$Roles;?>,"MembershipType":<?=$MembValue;?>,"RobuxBalance":<?=$robux;?>,"NotificationCount":0,"EmailNotificationEnabled":false,"PasswordNotificationEnabled":false}
 <?php
 exit();
 }
@@ -196,7 +196,7 @@ if (strpos($url,'get-aliases') !== false) {
 "Aliases": [],
 "PageSize": 50
 }
-<?
+<?php 
 }else{
 if (strpos($url,'get-universe-places') !== false) {
 $gameid = $_GET['universeId'];

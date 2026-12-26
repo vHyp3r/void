@@ -2,6 +2,7 @@
 // yes i cleaned ur code cuz MY EYESSS
 // i agree
 $localDevelopment = getenv("VOID_LOCAL_DEV") === "1";
+$usr = [];
 if (!$localDevelopment && !(isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] == 'on' || $_SERVER['HTTPS'] == 1) || isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https')) {
 $redirect = ($localDevelopment ? 'http://' : 'https://') . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 header('HTTP/1.1 301 Moved Permanently');
@@ -126,12 +127,11 @@ $con->exec($sql3);
 $sql4 = "UPDATE `users` SET `InJobId` = '0' WHERE `id` = '$uID'";
 $con->exec($sql4);
 }
-// if it isnt evident for some reason stripos confuses me
-if (!stripos($_SERVER['HTTP_USER_AGENT'], "Roblox Android App") === false) {
+$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+if (stripos($userAgent, "Roblox Android App") !== false || stripos($userAgent, "Roblox iOS App") !== false) {
 $hidenavbar = "hidden";
-}
-if (!stripos($_SERVER['HTTP_USER_AGENT'], "Roblox iOS App") === false) {
-$hidenavbar = "hidden";
+} else {
+$hidenavbar = "";
 }
 if ($usr['locale'] != NULL) {
 $locale = $usr['locale'];

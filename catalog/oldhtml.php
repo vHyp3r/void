@@ -100,62 +100,62 @@ padding: 5px;
 <li><a href="#category=Accessories" class="assetTypeFilter" data-keepfilters="true" data-category="11">Accessories</a></li>
 <li><a href="#category=Avatar Animations" class="assetTypeFilter" data-keepfilters="true" data-category="12">Avatar Animations</a></li>
 </ul>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Category'] == 3){ ?>
 <div class="filter-title">Clothing Type</div>
 <ul>
-<li><a href="#subcategory=All Clothing" class="assetTypeFilter <?if($_GET['Subcategory'] == 3){echo' selected';}?>" data-types="3">All Clothing</a></li>
-<li><a href="#subcategory=Hats" class="assetTypeFilter <?if($_GET['Subcategory'] == 9){echo' selected';}?>" data-types="9">Hats</a></li>
-<li><a href="#subcategory=Shirts" class="assetTypeFilter <?if($_GET['Subcategory'] == 12){echo' selected';}?>" data-types="12">Shirts</a></li>
-<li><a href="#subcategory=T-Shirts" class="assetTypeFilter <?if($_GET['Subcategory'] == 13){echo' selected';}?>" data-types="13">T-Shirts</a></li>
-<li><a href="#subcategory=Pants" class="assetTypeFilter <?if($_GET['Subcategory'] == 14){echo' selected';}?>" data-types="14">Pants</a></li>
-<li><a href="#subcategory=Packages" class="assetTypeFilter <?if($_GET['Subcategory'] == 11){echo' selected';}?>" data-types="11">Packages</a></li>
+<li><a href="#subcategory=All Clothing" class="assetTypeFilter <?php if($_GET['Subcategory'] == 3){echo' selected';}?>" data-types="3">All Clothing</a></li>
+<li><a href="#subcategory=Hats" class="assetTypeFilter <?php if($_GET['Subcategory'] == 9){echo' selected';}?>" data-types="9">Hats</a></li>
+<li><a href="#subcategory=Shirts" class="assetTypeFilter <?php if($_GET['Subcategory'] == 12){echo' selected';}?>" data-types="12">Shirts</a></li>
+<li><a href="#subcategory=T-Shirts" class="assetTypeFilter <?php if($_GET['Subcategory'] == 13){echo' selected';}?>" data-types="13">T-Shirts</a></li>
+<li><a href="#subcategory=Pants" class="assetTypeFilter <?php if($_GET['Subcategory'] == 14){echo' selected';}?>" data-types="14">Pants</a></li>
+<li><a href="#subcategory=Packages" class="assetTypeFilter <?php if($_GET['Subcategory'] == 11){echo' selected';}?>" data-types="11">Packages</a></li>
 </ul>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Category'] == 4){ ?>
 <div class="filter-title">Body Parts Type</div>
 <ul>
-<li><a href="#subcategory=All Body Parts" class="assetTypeFilter <?if($_GET['Subcategory'] == 4){echo' selected';}?>" data-types="4">All Body Parts</a></li>
-<li><a href="#subcategory=Heads" class="assetTypeFilter <?if($_GET['Subcategory'] == 15){echo' selected';}?>" data-types="15">Heads</a></li>
-<li><a href="#subcategory=Faces" class="assetTypeFilter <?if($_GET['Subcategory'] == 10){echo' selected';}?>" data-types="10">Faces</a></li>
-<li><a href="#subcategory=Packages" class="assetTypeFilter <?if($_GET['Subcategory'] == 11){echo' selected';}?>" data-types="11">Packages</a></li>
+<li><a href="#subcategory=All Body Parts" class="assetTypeFilter <?php if($_GET['Subcategory'] == 4){echo' selected';}?>" data-types="4">All Body Parts</a></li>
+<li><a href="#subcategory=Heads" class="assetTypeFilter <?php if($_GET['Subcategory'] == 15){echo' selected';}?>" data-types="15">Heads</a></li>
+<li><a href="#subcategory=Faces" class="assetTypeFilter <?php if($_GET['Subcategory'] == 10){echo' selected';}?>" data-types="10">Faces</a></li>
+<li><a href="#subcategory=Packages" class="assetTypeFilter <?php if($_GET['Subcategory'] == 11){echo' selected';}?>" data-types="11">Packages</a></li>
 </ul>
-<? } ?>
+<?php  } ?>
 <?php if($_GET['Category'] == 5){ ?>
 <div class="filter-title">Body Parts Type</div>
 <ul>
   <li>
-    <a href="#geartype=All Gear" class="gearFilter <?if($_GET['Gears'] == 0){echo' selected';}?>" data-types="All">All Gear</a>
+    <a href="#geartype=All Gear" class="gearFilter <?php if($_GET['Gears'] == 0){echo' selected';}?>" data-types="All">All Gear</a>
   </li>
   <li>
-    <a href="#geartype=Building" class="gearFilter <?if($_GET['Gears'] == 8){echo' selected';}?>" data-types="8">Building</a>
+    <a href="#geartype=Building" class="gearFilter <?php if($_GET['Gears'] == 8){echo' selected';}?>" data-types="8">Building</a>
   </li>
   <li>
-    <a href="#geartype=Explosive" class="gearFilter <?if($_GET['Gears'] == 3){echo' selected';}?>" data-types="3">Explosive</a>
+    <a href="#geartype=Explosive" class="gearFilter <?php if($_GET['Gears'] == 3){echo' selected';}?>" data-types="3">Explosive</a>
   </li>
   <li>
-    <a href="#geartype=Melee" class="gearFilter <?if($_GET['Gears'] == 1){echo' selected';}?>" data-types="1">Melee</a>
+    <a href="#geartype=Melee" class="gearFilter <?php if($_GET['Gears'] == 1){echo' selected';}?>" data-types="1">Melee</a>
   </li>
   <li>
-    <a href="#geartype=Musical" class="gearFilter <?if($_GET['Gears'] == 6){echo' selected';}?>" data-types="6">Musical</a>
+    <a href="#geartype=Musical" class="gearFilter <?php if($_GET['Gears'] == 6){echo' selected';}?>" data-types="6">Musical</a>
   </li>
   <li>
-    <a href="#geartype=Navigation" class="gearFilter <?if($_GET['Gears'] == 5){echo' selected';}?>" data-types="5">Navigation</a>
+    <a href="#geartype=Navigation" class="gearFilter <?php if($_GET['Gears'] == 5){echo' selected';}?>" data-types="5">Navigation</a>
   </li>
   <li>
-    <a href="#geartype=Power Up" class="gearFilter <?if($_GET['Gears'] == 4){echo' selected';}?>" data-types="4">Power Up</a>
+    <a href="#geartype=Power Up" class="gearFilter <?php if($_GET['Gears'] == 4){echo' selected';}?>" data-types="4">Power Up</a>
   </li>
   <li>
-    <a href="#geartype=Ranged" class="gearFilter <?if($_GET['Gears'] == 2){echo' selected';}?>" data-types="2">Ranged</a>
+    <a href="#geartype=Ranged" class="gearFilter <?php if($_GET['Gears'] == 2){echo' selected';}?>" data-types="2">Ranged</a>
   </li>
   <li>
-    <a href="#geartype=Social" class="gearFilter <?if($_GET['Gears'] == 7){echo' selected';}?>" data-types="7">Social</a>
+    <a href="#geartype=Social" class="gearFilter <?php if($_GET['Gears'] == 7){echo' selected';}?>" data-types="7">Social</a>
   </li>
   <li>
-    <a href="#geartype=Transport" class="gearFilter <?if($_GET['Gears'] == 9){echo' selected';}?>" data-types="9">Transport</a>
+    <a href="#geartype=Transport" class="gearFilter <?php if($_GET['Gears'] == 9){echo' selected';}?>" data-types="9">Transport</a>
   </li>
 </ul>
-<? } ?>
+<?php  } ?>
 <div class="filter-title">Currency / Price</div>
 <ul class="separatorForLegend" style="border:0">
 <li><a href="#price=0" class="priceFilter selected" data-currencytype="0">All Currency</a></li>
@@ -185,8 +185,8 @@ A limited supply originally sold by ROBLOX. Each unit is labeled with a serial n
 </div>
 </div> </div>
 <div class="right-content divider-left">
-<a href="#breadcrumbs=category" class="breadCrumbFilter bolded" data-filter="category"><?if($_GET['Category'] == 3){echo "Clothing";}if($_GET['Category'] == 4){echo "Body Parts";}if($_GET['Category'] == 5){echo "Gear";}?></a>
-&#187; <a href="#breadcrumbs=subcategory" class="breadCrumbFilter selected" data-filter="subcategory"><?if($_GET['Category'] == 3 && $_GET['Subcategory'] == 9){echo "Hats";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 11){echo "Packages";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 11){echo "Packages";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 10){echo "Faces";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 15){echo "Heads";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 4){echo "All Body Parts";}if($_GET['Category'] == 1){echo "All Categories";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 12){echo "Shirts";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 14){echo "Pants";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 13){echo "T-Shirts";} if($_GET['Category'] == 5 && $_GET['Gears'] == 8){echo"Building";} if($_GET['Category'] == 5 && $_GET['Gears'] == 3){echo"Explosive";} if($_GET['Category'] == 5 && $_GET['Gears'] == 1){echo"Melee";} if($_GET['Category'] == 5 && $_GET['Gears'] == 6){echo"Musical";} if($_GET['Category'] == 5 && $_GET['Gears'] == 5){echo"Navigation";} if($_GET['Category'] == 5 && $_GET['Gears'] == 4){echo"Power Up";} if($_GET['Category'] == 5 && $_GET['Gears'] == 2){echo"Ranged";} if($_GET['Category'] == 5 && $_GET['Gears'] == 7){echo"Social";} if($_GET['Category'] == 5 && $_GET['Gears'] == 9){echo"Transport";} ?></a>
+<a href="#breadcrumbs=category" class="breadCrumbFilter bolded" data-filter="category"><?php if($_GET['Category'] == 3){echo "Clothing";}if($_GET['Category'] == 4){echo "Body Parts";}if($_GET['Category'] == 5){echo "Gear";}?></a>
+&#187; <a href="#breadcrumbs=subcategory" class="breadCrumbFilter selected" data-filter="subcategory"><?php if($_GET['Category'] == 3 && $_GET['Subcategory'] == 9){echo "Hats";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 11){echo "Packages";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 11){echo "Packages";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 10){echo "Faces";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 15){echo "Heads";}if($_GET['Category'] == 4 && $_GET['Subcategory'] == 4){echo "All Body Parts";}if($_GET['Category'] == 1){echo "All Categories";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 12){echo "Shirts";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 14){echo "Pants";}if($_GET['Category'] == 3 && $_GET['Subcategory'] == 13){echo "T-Shirts";} if($_GET['Category'] == 5 && $_GET['Gears'] == 8){echo"Building";} if($_GET['Category'] == 5 && $_GET['Gears'] == 3){echo"Explosive";} if($_GET['Category'] == 5 && $_GET['Gears'] == 1){echo"Melee";} if($_GET['Category'] == 5 && $_GET['Gears'] == 6){echo"Musical";} if($_GET['Category'] == 5 && $_GET['Gears'] == 5){echo"Navigation";} if($_GET['Category'] == 5 && $_GET['Gears'] == 4){echo"Power Up";} if($_GET['Category'] == 5 && $_GET['Gears'] == 2){echo"Ranged";} if($_GET['Category'] == 5 && $_GET['Gears'] == 7){echo"Social";} if($_GET['Category'] == 5 && $_GET['Gears'] == 9){echo"Transport";} ?></a>
 <div id="secondRow">
 <div style="clear:both"></div>
 </div>
@@ -220,24 +220,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['Category'] == 1){
 $catquery = $con->prepare("SELECT * FROM `library` WHERE type='item' AND `offsale` = '0' AND `banned` = '0' ORDER BY sold DESC");
@@ -267,24 +267,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['Category'] == 3 && !isset($_GET['Subcategory'])){
 $catquery = $con->prepare("SELECT * FROM `library` WHERE type='item' AND `offsale` = '0' AND `banned` = '0' AND (`type2`='Shirt' OR `type2`='Pants' OR `type2`='Packages' OR `type2`='TShirt') ORDER BY sold DESC");
@@ -314,24 +314,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 3){
@@ -362,24 +362,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 9){
@@ -410,24 +410,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 11){
@@ -458,24 +458,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 12){
@@ -506,24 +506,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 14){
@@ -554,24 +554,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 4 && !isset($_GET['Subcategory'])){
 $catquery = $con->prepare("SELECT * FROM `library` WHERE type='item' AND `offsale` = '0' AND `banned` = '0' AND (`type2`='Face' OR `type2`='Package' OR `type2`='Head') ORDER BY sold DESC");
@@ -601,24 +601,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }} ?>
+<?php  }} ?>
 <?php
 if($_GET['Category'] == 4){
 if($_GET['Subcategory'] == 11){
@@ -649,24 +649,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 4){
 if($_GET['Subcategory'] == 10){
@@ -697,24 +697,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 4){
 if($_GET['Subcategory'] == 15){
@@ -745,24 +745,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 4){
 if($_GET['Subcategory'] == 4){
@@ -793,24 +793,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 <?php
 if($_GET['Category'] == 3){
 if($_GET['Subcategory'] == 13){
@@ -841,24 +841,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -890,24 +890,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -939,24 +939,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -988,24 +988,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1037,24 +1037,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1086,24 +1086,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1135,24 +1135,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1184,24 +1184,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1233,24 +1233,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1282,24 +1282,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 <?php
 if($_GET['Category'] == 5){
@@ -1331,24 +1331,24 @@ $con->exec($sql);
 <div class="roblox-item-image image-large" data-item-id="<?=$id;?>" data-image-size="large">
 <div class="item-image-wrapper">
 <a href="https://www.voidrev.us/library/?id=<?=$id;?>">
-<img title="<?echo NoXSSPlz($iname);?>" alt="<?echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
+<img title="<?php echo NoXSSPlz($iname);?>" alt="<?php echo NoXSSPlz($iname);?>" class="original-image " src="https://www.voidrev.us/model-thumbnails?assetId=<?=$id;?>" loading="lazy"/>
 </a>
 </div>
 </div>
 <div id="textDisplay">
-<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?echo NoXSSPlz($iname);?>"><?echo NoXSSPlz($iname);?></a></div>
-<div class="robux-price"><span class="robux notranslate"><?echo $pricerob;?></span></div>
+<div class="CatalogItemName notranslate"><a class="name notranslate" href="https://www.voidrev.us/library/?id=<?=$id;?>" title="<?php echo NoXSSPlz($iname);?>"><?php echo NoXSSPlz($iname);?></a></div>
+<div class="robux-price"><span class="robux notranslate"><?php echo $pricerob;?></span></div>
 </div>
 <div class="CatalogHoverContent">
-<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?echo NoXSSPlz($cname);?></a></span></div>
-<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?echo NoXSSPlz($updated);?></span></div>
-<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?echo NoXSSPlz($sales);?></span></div>
-<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?echo NoXSSPlz($favorite);?> times</span></div>
+<div><span class="CatalogItemInfoLabel">Creator:</span> <span class="HoverInfo notranslate"><a href="https://www.voidrev.us/users/<?=$cid;?>/profile"><?php echo NoXSSPlz($cname);?></a></span></div>
+<div><span class="CatalogItemInfoLabel">Updated:</span><span class="HoverInfo"><?php echo NoXSSPlz($updated);?></span></div>
+<div><span class="CatalogItemInfoLabel">Sales:</span> <span class="HoverInfo notranslate"><?php echo NoXSSPlz($sales);?></span></div>
+<div><span class="CatalogItemInfoLabel">Favorited:</span> <span class="HoverInfo"><?php echo NoXSSPlz($favorite);?> times</span></div>
 </div>
 </div>
 </div>
 </div>
-<? }}} ?>
+<?php  }}} ?>
 
 </div>
 <div style="clear:both;padding-top:20px"></div>

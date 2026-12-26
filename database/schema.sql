@@ -1,0 +1,463 @@
+-- Void / Limbo revival database schema.
+-- Import with: php install.php
+-- Every statement is safe to run on an existing database.
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(50) NOT NULL,
+  `password` VARCHAR(255) NOT NULL DEFAULT '',
+  `ROBLOSECURITY` VARCHAR(255) NOT NULL DEFAULT '',
+  `trn_date` BIGINT NOT NULL DEFAULT 0,
+  `email` VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  `verification` VARCHAR(128) DEFAULT NULL,
+  `randomGuestId` VARCHAR(255) DEFAULT NULL,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  `gametime` BIGINT NOT NULL DEFAULT 0,
+  `InGameId` BIGINT NOT NULL DEFAULT 0,
+  `InJobId` VARCHAR(64) NOT NULL DEFAULT '',
+  `about` TEXT NULL,
+  `banreason` TEXT NULL,
+  `banned` TINYINT NOT NULL DEFAULT 0,
+  `bantime` BIGINT NOT NULL DEFAULT 0,
+  `canappeal` TINYINT NOT NULL DEFAULT 1,
+  `Robux` INT NOT NULL DEFAULT 0,
+  `Tickets` INT NOT NULL DEFAULT 0,
+  `membership` VARCHAR(32) NOT NULL DEFAULT 'None',
+  `Admin` TINYINT NOT NULL DEFAULT 0,
+  `SuperAdmin` TINYINT NOT NULL DEFAULT 0,
+  `CanSee2020` TINYINT NOT NULL DEFAULT 0,
+  `activated` TINYINT NOT NULL DEFAULT 1,
+  `displayname` VARCHAR(50) DEFAULT NULL,
+  `Roles` TEXT NULL,
+  `locale` VARCHAR(16) DEFAULT NULL,
+  `ExperimentalTheme` VARCHAR(32) DEFAULT NULL,
+  `online` TINYINT NOT NULL DEFAULT 0,
+  `onlinetime` BIGINT NOT NULL DEFAULT 0,
+  `clientstatus` VARCHAR(32) NOT NULL DEFAULT 'Unknown',
+  `refreshthumbnail` TINYINT NOT NULL DEFAULT 0,
+  `fullthumbnailhash` VARCHAR(64) DEFAULT NULL,
+  `headshotthumbnailhash` VARCHAR(64) DEFAULT NULL,
+  `verified` TINYINT NOT NULL DEFAULT 0,
+  `creationflagged` TINYINT NOT NULL DEFAULT 0,
+  `discordid` VARCHAR(64) DEFAULT NULL,
+  `gender` VARCHAR(20) NOT NULL DEFAULT 'Unknown',
+  `IsUnder13` TINYINT NOT NULL DEFAULT 0,
+  `hatcreator` TINYINT NOT NULL DEFAULT 0,
+  `R15` TINYINT NOT NULL DEFAULT 0,
+  `HeadColor` INT NOT NULL DEFAULT 24,
+  `TorsoColor` INT NOT NULL DEFAULT 23,
+  `LeftArmColor` INT NOT NULL DEFAULT 24,
+  `RightArmColor` INT NOT NULL DEFAULT 24,
+  `LeftLegColor` INT NOT NULL DEFAULT 119,
+  `RightLegColor` INT NOT NULL DEFAULT 119,
+  `height` DECIMAL(5,3) NOT NULL DEFAULT 1.000,
+  `width` DECIMAL(5,3) NOT NULL DEFAULT 1.000,
+  `head` DECIMAL(5,3) NOT NULL DEFAULT 1.000,
+  `depth` DECIMAL(5,3) NOT NULL DEFAULT 1.000,
+  `proportion` DECIMAL(5,3) NOT NULL DEFAULT 0.000,
+  `bodytype` DECIMAL(5,3) NOT NULL DEFAULT 0.000,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  KEY `ROBLOSECURITY` (`ROBLOSECURITY`),
+  KEY `discordid` (`discordid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `games` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL DEFAULT 'Baseplate',
+  `description` TEXT NULL,
+  `creatorid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `icon` VARCHAR(128) NOT NULL DEFAULT '0',
+  `version` INT NOT NULL DEFAULT 2016,
+  `active` TINYINT NOT NULL DEFAULT 1,
+  `approved` TINYINT NOT NULL DEFAULT 1,
+  `banned` TINYINT NOT NULL DEFAULT 0,
+  `featured` TINYINT NOT NULL DEFAULT 0,
+  `price` INT NOT NULL DEFAULT 0,
+  `MaxPlayers` INT NOT NULL DEFAULT 12,
+  `visits` INT NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  `updated` BIGINT NOT NULL DEFAULT 0,
+  `currencyearned` INT NOT NULL DEFAULT 0,
+  `AvatarType` VARCHAR(32) NOT NULL DEFAULT 'R15',
+  `likes` INT NOT NULL DEFAULT 0,
+  `dislikes` INT NOT NULL DEFAULT 0,
+  `file` LONGTEXT NULL,
+  `generatedthumbnailhash` VARCHAR(64) DEFAULT NULL,
+  `thumbnailhash` VARCHAR(64) DEFAULT NULL,
+  `thumbnail1` VARCHAR(128) NOT NULL DEFAULT '0',
+  `thumbnail2` VARCHAR(128) NOT NULL DEFAULT '0',
+  `thumbnail3` VARCHAR(128) NOT NULL DEFAULT '0',
+  `thumb1approved` TINYINT NOT NULL DEFAULT 1,
+  `thumb2approved` TINYINT NOT NULL DEFAULT 1,
+  `thumb3approved` TINYINT NOT NULL DEFAULT 1,
+  `video` INT NOT NULL DEFAULT 0,
+  `refreshthumbnail` TINYINT NOT NULL DEFAULT 0,
+  `teamcreate` TINYINT NOT NULL DEFAULT 0,
+  `buildersclub` TINYINT NOT NULL DEFAULT 0,
+  `placeversion` INT NOT NULL DEFAULT 1,
+  `genre` VARCHAR(64) NOT NULL DEFAULT 'All',
+  PRIMARY KEY (`id`),
+  KEY `creatorid` (`creatorid`),
+  KEY `banned` (`banned`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `library` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `type` VARCHAR(32) NOT NULL DEFAULT 'item',
+  `type2` VARCHAR(32) NOT NULL DEFAULT 'Model',
+  `name` VARCHAR(255) NOT NULL DEFAULT '',
+  `description` TEXT NULL,
+  `creatorid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `creatorname` VARCHAR(50) NOT NULL DEFAULT '',
+  `icon` VARCHAR(128) NOT NULL DEFAULT '0',
+  `port` INT NOT NULL DEFAULT 0,
+  `ip` VARCHAR(64) NOT NULL DEFAULT '',
+  `created` BIGINT NOT NULL DEFAULT 0,
+  `updated` BIGINT NOT NULL DEFAULT 0,
+  `approved` TINYINT NOT NULL DEFAULT 1,
+  `banned` TINYINT NOT NULL DEFAULT 0,
+  `offsale` TINYINT NOT NULL DEFAULT 0,
+  `limited` TINYINT NOT NULL DEFAULT 0,
+  `Robux` INT NOT NULL DEFAULT 0,
+  `Tickets` INT NOT NULL DEFAULT 0,
+  `visits` INT NOT NULL DEFAULT 0,
+  `sold` INT NOT NULL DEFAULT 0,
+  `favorite` INT NOT NULL DEFAULT 0,
+  `GearType` VARCHAR(32) NOT NULL DEFAULT '',
+  `IsForGameId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fileid` BIGINT NOT NULL DEFAULT 0,
+  `realfileid` BIGINT NOT NULL DEFAULT 0,
+  `thumbnailhash` VARCHAR(64) DEFAULT NULL,
+  `refreshthumbnail` TINYINT NOT NULL DEFAULT 0,
+  `genre` VARCHAR(64) NOT NULL DEFAULT 'All',
+  PRIMARY KEY (`id`),
+  KEY `creatorid` (`creatorid`),
+  KEY `type_type2` (`type`, `type2`),
+  KEY `fileid` (`fileid`),
+  KEY `IsForGameId` (`IsForGameId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `jobs` (
+  `id` VARCHAR(64) NOT NULL,
+  `placeId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `port` INT NOT NULL DEFAULT 0,
+  `serviceport` INT NOT NULL DEFAULT 0,
+  `type` INT NOT NULL DEFAULT 2016,
+  `active` TINYINT NOT NULL DEFAULT 0,
+  `players` TEXT NULL,
+  `playercount` INT NOT NULL DEFAULT 0,
+  `FPS` INT NOT NULL DEFAULT 60,
+  `lastpingtime` BIGINT NOT NULL DEFAULT 0,
+  `lastplayerjointime` BIGINT NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `placeId` (`placeId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `friends` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `status` TINYINT NOT NULL DEFAULT 1,
+  `toid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `toid` (`toid`),
+  KEY `fromid` (`fromid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `following` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `toid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `toid` (`toid`),
+  KEY `fromid` (`fromid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `messages` (
+  `messageid` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `toid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `subtitle` VARCHAR(255) NOT NULL DEFAULT '',
+  `content` TEXT NULL,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  `updated` BIGINT NOT NULL DEFAULT 0,
+  `archived` TINYINT NOT NULL DEFAULT 0,
+  `messageread` TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`messageid`),
+  KEY `toid` (`toid`),
+  KEY `fromid` (`fromid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chats` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `toid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `title` VARCHAR(255) DEFAULT NULL,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  `fromtyping` TINYINT NOT NULL DEFAULT 0,
+  `totyping` TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `toid` (`toid`),
+  KEY `fromid` (`fromid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `chatdata` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `conversationid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  `text` TEXT NULL,
+  `readmes` TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `conversationid` (`conversationid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `avataritems` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `itemid` BIGINT NOT NULL DEFAULT 0,
+  `type` VARCHAR(32) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `owneditems` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `itemid` BIGINT NOT NULL DEFAULT 0,
+  `item` VARCHAR(32) NOT NULL DEFAULT '',
+  `type2` VARCHAR(32) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`),
+  KEY `itemid` (`itemid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `gifteditems` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `itemid` BIGINT NOT NULL DEFAULT 0,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `fromid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `liked` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  `userID` INT UNSIGNED NOT NULL DEFAULT 0,
+  `type` VARCHAR(16) NOT NULL DEFAULT 'like',
+  PRIMARY KEY (`id`),
+  KEY `assetId` (`assetId`),
+  KEY `userID` (`userID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `faves` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  `userID` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `assetId` (`assetId`),
+  KEY `userID` (`userID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `comments` (
+  `commentId` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  `text` TEXT NULL,
+  `playerId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`commentId`),
+  KEY `assetId` (`assetId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `ownedbadges` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `badgeId` BIGINT NOT NULL DEFAULT 0,
+  `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `userId` (`userId`),
+  KEY `badgeId` (`badgeId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `gameowneditems` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `userId` (`userId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `myfeed` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `status` TEXT NULL,
+  `timestamp` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `oldusernames` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `name` VARCHAR(50) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `banhistory` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `date` BIGINT NOT NULL DEFAULT 0,
+  `reason` TEXT NULL,
+  `bannedby` INT UNSIGNED NOT NULL DEFAULT 0,
+  `bannedid` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `bannedid` (`bannedid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `alerts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `text` TEXT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `recentlyplayed` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `gameid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `playerid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `playerid` (`playerid`),
+  KEY `gameid` (`gameid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `devproduct` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `PlayerId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `productId` BIGINT NOT NULL DEFAULT 0,
+  `unitPrice` INT NOT NULL DEFAULT 0,
+  `receipt` VARCHAR(128) NOT NULL DEFAULT '',
+  `placeId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `PlayerId` (`PlayerId`),
+  KEY `placeId` (`placeId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `invitekeys` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `invitekey` VARCHAR(128) NOT NULL DEFAULT '',
+  `keyCreatorId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `usedById` INT UNSIGNED NOT NULL DEFAULT 0,
+  `time` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `invitekey` (`invitekey`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `groups` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL DEFAULT '',
+  `description` TEXT NULL,
+  `creatorid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `shout` TEXT NULL,
+  `emblem` VARCHAR(128) NOT NULL DEFAULT '0',
+  `public` TINYINT NOT NULL DEFAULT 1,
+  `verified` TINYINT NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  `updated` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `groupmembers` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `groupid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `userid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `rank` INT NOT NULL DEFAULT 0,
+  `roleid` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `groupid` (`groupid`),
+  KEY `userid` (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `grouproles` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `groupid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `name` VARCHAR(128) NOT NULL DEFAULT 'Member',
+  `rank` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `groupid` (`groupid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `reports` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `userID` INT UNSIGNED NOT NULL DEFAULT 0,
+  `placeID` INT UNSIGNED NOT NULL DEFAULT 0,
+  `gameJobID` VARCHAR(64) NOT NULL DEFAULT '',
+  `AbuserID` INT UNSIGNED NOT NULL DEFAULT 0,
+  `Type` VARCHAR(64) NOT NULL DEFAULT '',
+  `UserReport` TEXT NULL,
+  `messages` TEXT NULL,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `teamcreate` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `placeId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `jobId` VARCHAR(64) NOT NULL DEFAULT '',
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `placeId` (`placeId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `points` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `placeId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `userId` INT UNSIGNED NOT NULL DEFAULT 0,
+  `amount` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `placeId` (`placeId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `settings` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `serverip` VARCHAR(128) NOT NULL DEFAULT '127.0.0.1',
+  `antiexploit` TINYINT NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `ads` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL DEFAULT '',
+  `creatorid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  `robuxspent` INT NOT NULL DEFAULT 0,
+  `active` TINYINT NOT NULL DEFAULT 0,
+  `imageType` VARCHAR(32) NOT NULL DEFAULT '',
+  `assetType` VARCHAR(32) NOT NULL DEFAULT '',
+  `randident` VARCHAR(64) NOT NULL DEFAULT '',
+  `approved` TINYINT NOT NULL DEFAULT 0,
+  `clicks` INT NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `creatorid` (`creatorid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `videoads` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL DEFAULT '',
+  `creatorid` INT UNSIGNED NOT NULL DEFAULT 0,
+  `assetId` BIGINT NOT NULL DEFAULT 0,
+  `active` TINYINT NOT NULL DEFAULT 0,
+  `assetType` VARCHAR(32) NOT NULL DEFAULT '',
+  `approved` TINYINT NOT NULL DEFAULT 0,
+  `created` BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `creatorid` (`creatorid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `settings` (`id`, `serverip`, `antiexploit`)
+SELECT 1, '127.0.0.1', 1
+WHERE NOT EXISTS (SELECT 1 FROM `settings` WHERE `id` = 1);

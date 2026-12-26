@@ -255,7 +255,7 @@ padding: 5px;
 </div>
 </div>
 </div>
-<? } ?>
+<?php  } ?>
 </div>
 </div>
 <script type='text/javascript' src='https://www.voidrev.us/js/e20b65b5f3876e969af34b10d11a9b8d.js'></script>
