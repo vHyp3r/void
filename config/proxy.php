@@ -311,6 +311,12 @@ $rest = '/' . $rest;
 } elseif ($rest[0] !== '/') {
 $rest = '/' . ltrim($rest, '/');
 }
+if ($prefix === '' && $rest === '/') {
+return '/';
+}
+if ($prefix !== '' && $rest === '/') {
+return $prefix;
+}
 return $prefix . $rest;
 }, $buffer);
 
@@ -318,20 +324,25 @@ if ($prefix === '') {
 return $buffer;
 }
 
+if (!$isJs) {
 $cssUrlPattern = '~url\(\s*(["\']?)(/(?!/)[^)\'"]*)\1\s*\)~i';
 $buffer = preg_replace_callback($cssUrlPattern, function ($matches) {
 return 'url(' . $matches[1] . voidProxyPrefixValue($matches[2]) . $matches[1] . ')';
 }, $buffer);
+}
 
-$quotedPattern = '~(["\'])(/(?!/)[^"\'<>\r\n]*?)\1~';
+// Do not rewrite strings that are path parts of a larger URL or regex literals.
+$quotedPattern = '~(?<!\+)(?<!\+\s)(?<!\+\s\s)(?<!\+=)(?<![\\\\/])(["\'])(/(?!/)[^"\'<>\r\n]*?)\1~';
 $buffer = preg_replace_callback($quotedPattern, function ($matches) {
 return $matches[1] . voidProxyPrefixValue($matches[2]) . $matches[1];
 }, $buffer);
 
+if (!$isJs) {
 $templatePattern = '~(`)(/(?!/)[^`<>\r\n]*?)`~';
 $buffer = preg_replace_callback($templatePattern, function ($matches) {
 return '`' . voidProxyPrefixValue($matches[2]) . '`';
 }, $buffer);
+}
 
 if ($isHtml) {
 $buffer = preg_replace_callback('~(\bsrcset\s*=\s*)(["\'])(.*?)\2~is', function ($matches) {

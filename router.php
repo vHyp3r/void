@@ -21,9 +21,46 @@ function voidRouterResolve($root, $candidate) {
     return false;
 }
 
+function voidRouterIsPhpFile($file) {
+    $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    if ($extension === 'php') {
+        return true;
+    }
+    if ($extension === '' || in_array($extension, ['ashx', 'aspx', 'axd'], true)) {
+        $head = file_get_contents($file, false, null, 0, 64);
+        return is_string($head) && (bool)preg_match('/^\s*<\?php/', $head);
+    }
+    return false;
+}
+
+function voidRouterServeStatic($file) {
+    $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    $mimeTypes = [
+        'css' => 'text/css; charset=UTF-8',
+        'js' => 'application/javascript; charset=UTF-8',
+        'html' => 'text/html; charset=UTF-8',
+        'htm' => 'text/html; charset=UTF-8',
+        'png' => 'image/png',
+        'jpg' => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'gif' => 'image/gif',
+        'svg' => 'image/svg+xml',
+        'ico' => 'image/x-icon',
+        'webp' => 'image/webp',
+        'woff' => 'font/woff',
+        'woff2' => 'font/woff2',
+        'ttf' => 'font/ttf',
+        'json' => 'application/json',
+        'txt' => 'text/plain; charset=UTF-8',
+    ];
+    $contentType = isset($mimeTypes[$extension]) ? $mimeTypes[$extension] : (function_exists('mime_content_type') ? mime_content_type($file) : 'application/octet-stream');
+    header('Content-Type: ' . $contentType);
+    readfile($file);
+}
+
 $file = voidRouterResolve($root, $root . $path);
 if ($file !== false) {
-    if (substr($file, -4) === '.php') {
+    if (voidRouterIsPhpFile($file)) {
         // The built-in server would look up the original prefixed path again, so run stripped .php files here.
         if (!empty($proxyState['stripped'])) {
             require $file;
@@ -31,46 +68,11 @@ if ($file !== false) {
         }
         return false;
     }
-    // Apache runs these file types through PHP. The built-in server would print the source instead.
-    $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-    if ($extension === '' || in_array($extension, ['ashx', 'aspx', 'axd'], true)) {
-        $head = file_get_contents($file, false, null, 0, 64);
-        if (is_string($head) && preg_match('/^\s*<\?php/', $head)) {
-            require $file;
-            return;
-        }
-    }
     // Serve text assets through the proxy-aware output buffer when a prefix is active.
     $hasPrefix = function_exists('voidProxyPrefix') && voidProxyPrefix() !== '';
-    $isTextAsset = in_array($extension, ['css', 'js', 'html', 'htm'], true);
+    $isTextAsset = in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), ['css', 'js', 'html', 'htm'], true);
     if (($hasPrefix && $isTextAsset) || !empty($proxyState['stripped'])) {
-        if ($hasPrefix && $isTextAsset) {
-            $contentTypes = [
-                'css' => 'text/css; charset=UTF-8',
-                'js' => 'application/javascript; charset=UTF-8',
-                'html' => 'text/html; charset=UTF-8',
-                'htm' => 'text/html; charset=UTF-8',
-            ];
-            header('Content-Type: ' . $contentTypes[$extension]);
-        } else {
-            $mimeTypes = [
-                'png' => 'image/png',
-                'jpg' => 'image/jpeg',
-                'jpeg' => 'image/jpeg',
-                'gif' => 'image/gif',
-                'svg' => 'image/svg+xml',
-                'ico' => 'image/x-icon',
-                'webp' => 'image/webp',
-                'woff' => 'font/woff',
-                'woff2' => 'font/woff2',
-                'ttf' => 'font/ttf',
-                'json' => 'application/json',
-                'txt' => 'text/plain; charset=UTF-8',
-            ];
-            $contentType = isset($mimeTypes[$extension]) ? $mimeTypes[$extension] : (function_exists('mime_content_type') ? mime_content_type($file) : 'application/octet-stream');
-            header('Content-Type: ' . $contentType);
-        }
-        readfile($file);
+        voidRouterServeStatic($file);
         return;
     }
     return false;
@@ -120,7 +122,11 @@ foreach ($rewriteRules as $pattern => $target) {
         foreach ([$rewritten, rtrim($rewritten, '/') . '.php', rtrim($rewritten, '/') . '/index.php'] as $candidate) {
             $resolved = voidRouterResolve($root, $root . $candidate);
             if ($resolved !== false) {
-                require $resolved;
+                if (voidRouterIsPhpFile($resolved)) {
+                    require $resolved;
+                } else {
+                    voidRouterServeStatic($resolved);
+                }
                 return;
             }
         }
